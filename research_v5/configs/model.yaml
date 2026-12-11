@@ -1,0 +1,138 @@
+version: "5.0"
+selected_architecture: "xgboost_gpu_hist"
+estimator_api: "xgboost.train (Booster + QuantileDMatrix)"
+description: >
+  Standalone regularized GPU histogram XGBoost (xgboost.train with QuantileDMatrix,
+  tree_method='hist', device='cuda' and automatic CPU 'hist' fallback), selected under
+  the Research V5 single-training budget over 25-fit ForwardStack and LightGBM.
+
+rejected_alternatives:
+  ForwardStack:
+    v2_metrics_9_feat:
+      val_roc_auc: 0.908193
+      test_roc_auc: 0.913237
+      test_pr_auc_ap: 0.891995
+      test_brier: 0.115355
+      test_f1: 0.846473
+      fit_seconds: 230.71
+      artifact_size_mb: 206.38
+      internal_fits: 25
+    evidence: >
+      Underperformed standalone 20-feature GPU XGBoost (Test ROC-AUC 0.9194, PR-AUC 0.9000,
+      Brier 0.1109, 4.12s, 1.29 MB) by -0.0062 ROC-AUC despite 56x longer fit time and
+      160x larger model artifact. Meta-learner coefficients (XGBoost +3.3382, LightGBM +2.4949,
+      RF +2.2786, LR +0.7941, CatBoost -2.1906) and SHAP (XGBoost 1.0603 vs CatBoost 0.6855)
+      show severe inter-tree collinearity and only +0.0017 ROC-AUC over Random Forest alone
+      (0.9132 vs 0.9115). Does not justify 25-fit complexity on 2.03M x 36 rows under 3.5 GB RSS cap.
+  LightGBM:
+    v2_metrics_9_feat:
+      val_roc_auc: 0.904663
+      test_roc_auc: 0.910430
+      test_pr_auc_ap: 0.886230
+      test_brier: 0.116942
+      fit_seconds: 12.27
+    evidence: >
+      Lower Val/Test ROC-AUC and PR-AUC than standalone XGBoost (0.9104 vs 0.9109 on 9 feats;
+      0.9194 on 20 feats), 3.8x slower than GPU XGBoost (12.27s vs 3.25s), and lacks XGBoost's
+      native zero-copy QuantileDMatrix + CUDA histogramming + native pred_contribs TreeSHAP.
+  RandomForest:
+    v2_metrics_9_feat:
+      val_roc_auc: 0.905419
+      test_roc_auc: 0.911508
+      fit_seconds: 49.35
+    evidence: >
+      CPU-only in scikit-learn; 15x slower than GPU XGBoost even when subsampled to 45% of
+      1.11M rows, and multi-hundred-MB pickle footprint would violate the 3.5 GB RSS / compact
+      artifact budget on 2.03M x 36 rows.
+  CatBoost:
+    v2_metrics_9_feat:
+      val_roc_auc: 0.898312
+      test_roc_auc: 0.905170
+      fit_seconds: 5.36
+    evidence: >
+      Lowest tree Val/Test ROC-AUC and highest FPR (0.2832 vs 0.2576) in v2; assigned a
+      negative meta-learner weight (-2.1906) in ForwardStack due to collinearity.
+  LogisticRegression:
+    v2_metrics_9_feat:
+      val_roc_auc: 0.820531
+      test_roc_auc: 0.810721
+      fit_seconds: 1.92
+    evidence: >
+      Linear decision boundary misses non-linear VPD-wind-EVI fire thresholds (-0.1002 Test
+      ROC-AUC vs standalone XGBoost).
+
+hyperparameters:
+  booster: "gbtree"
+  objective: "binary:logistic"
+  eval_metric:
+    - "logloss"
+    - "aucpr"
+    - "auc"
+  tree_method: "hist"
+  device: "cuda"
+  cpu_fallback_device: "cpu"
+  n_estimators: 2000
+  learning_rate: 0.03
+  max_depth: 6
+  min_child_weight: 20.0
+  subsample: 0.8
+  colsample_bytree: 0.75
+  reg_alpha: 1.0
+  reg_lambda: 5.0
+  gamma: 0.5
+  max_bin: 256
+  scale_pos_weight: 1.0
+  nthread: 4
+
+early_stopping:
+  enabled: true
+  eval_split: "val"
+  early_stopping_rounds: 75
+  monitor_metric: "logloss"
+  maximize: false
+  save_best: true
+  min_delta: 0.0
+
+weighting_policy:
+  formula: "w_total = w_sampling * w_regional"
+  apply_to_splits:
+    - "train"
+  w_sampling_source: "data/v5/sampling_v5_train.parquet"
+  w_sampling_column: "w_sampling"
+  w_regional_source: "src.v5.spatial_v5.compute_regional_weights"
+  val_eval_weight_mode: "w_sampling_unity"
+  require_positive_finite: true
+
+class_or_sample_weight_policy: "w_total = w_sampling * w_regional on train; unity (1.0) on val balanced_1to1 early-stopping monitor; scale_pos_weight=1.0"
+
+memory_bounds:
+  dtype: "float32"
+  matrix_type: "QuantileDMatrix"
+  fallback_matrix_type: "DMatrix"
+  max_rss_gb: 3.5
+  max_vram_gb: 5.0
+  max_bin: 256
+
+checkpointing:
+  enabled: true
+  checkpoint_dir: "research_v5/artifacts/checkpoints"
+  checkpoint_prefix: "v5_xgb"
+  interval_rounds: 100
+  as_pickle: false
+
+seed: 42
+device: "cuda"
+checkpoint_dir: "research_v5/artifacts/checkpoints"
+artifact_path: "research_v5/artifacts/v5_model.pkl"
+single_training_entrypoint: "scripts/v5_train.py"
+
+input_paths:
+  features_config: "research_v5/configs/features.yaml"
+  sampling_config: "research_v5/configs/sampling.yaml"
+  split_manifest: "research_v5/manifests/split_manifest.json"
+  train_keys: "data/v5/sampling_v5_train.parquet"
+  sample_weights: "data/v5/sample_weights_v5.parquet"
+  feature_cube: "data/v5/feature_cube_v5.npz"
+  cell_static: "data/v5/cell_static_v5.parquet"
+  cell_zone_map: "data/v5/cell_zone_map_v5.parquet"
+  regional_weight_table: "data/v5/regional_weight_table_v5.parquet"

@@ -1,0 +1,41 @@
+{
+  "principal_model": "Forward Stack",
+  "principal_val_roc_auc": 0.9081934169795921,
+  "principal_test_metrics": {
+    "n_rows": 510308,
+    "positives": 255154,
+    "controls": 255154,
+    "threshold": 0.44186,
+    "roc_auc": 0.9132367242730248,
+    "pr_auc_ap": 0.8919954701358302,
+    "brier": 0.1153551842257949,
+    "accuracy": 0.8335515022300258,
+    "precision": 0.7854943241284921,
+    "recall": 0.9177163595318906,
+    "f1": 0.8464730740450206,
+    "fpr": 0.25061335507183896,
+    "tp": 234159,
+    "fp": 63945,
+    "fn": 20995,
+    "tn": 191209
+  },
+  "ece_raw_uniform10": 0.020417702583531636,
+  "ece_cal_uniform10": 0.01122396922196986,
+  "ece_cal_quantile10": 0.010415982982028026,
+  "gpu_used": {
+    "xgboost": true,
+    "lightgbm": true,
+    "catboost": true
+  },
+  "software_versions": {
+    "python": "3.12.10",
+    "numpy": "1.26.4",
+    "pandas": "2.1.4",
+    "sklearn": "1.4.2",
+    "xgboost": "3.3.0",
+    "lightgbm": "4.6.0",
+    "catboost": "1.2.10",
+    "shap": "0.49.1"
+  },
+  "elapsed_seconds": 632.4
+}

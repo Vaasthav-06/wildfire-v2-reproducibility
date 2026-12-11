@@ -1,0 +1,40 @@
+date,reason_category,local_raw_detection_count,evidence,source
+2019-07-26,archived_detections_below_frp_1mw,1,"1 raw detections, all FRP < 1 MW",local raw FIRMS archives
+2020-07-05,archived_detections_below_frp_1mw,3,"3 raw detections, all FRP < 1 MW",local raw FIRMS archives
+2022-07-27,nasa_firms_missing_data,0,NASA FIRMS lists standard Suomi NPP (VIIRS) data missing on this date,https://firms.modaps.eosdis.nasa.gov/api/missing_data/
+2022-07-28,nasa_firms_missing_data,0,NASA FIRMS lists standard Suomi NPP (VIIRS) data missing on this date,https://firms.modaps.eosdis.nasa.gov/api/missing_data/
+2022-07-29,nasa_firms_missing_data,0,NASA FIRMS lists standard Suomi NPP (VIIRS) data missing on this date,https://firms.modaps.eosdis.nasa.gov/api/missing_data/
+2022-07-30,nasa_firms_missing_data,0,NASA FIRMS lists standard Suomi NPP (VIIRS) data missing on this date,https://firms.modaps.eosdis.nasa.gov/api/missing_data/
+2022-07-31,nasa_firms_missing_data,0,NASA FIRMS lists standard Suomi NPP (VIIRS) data missing on this date,https://firms.modaps.eosdis.nasa.gov/api/missing_data/
+2022-08-01,nasa_firms_missing_data,0,NASA FIRMS lists standard Suomi NPP (VIIRS) data missing on this date,https://firms.modaps.eosdis.nasa.gov/api/missing_data/
+2022-08-02,nasa_firms_missing_data,0,NASA FIRMS lists standard Suomi NPP (VIIRS) data missing on this date,https://firms.modaps.eosdis.nasa.gov/api/missing_data/
+2022-08-03,nasa_firms_missing_data,0,NASA FIRMS lists standard Suomi NPP (VIIRS) data missing on this date,https://firms.modaps.eosdis.nasa.gov/api/missing_data/
+2022-08-04,nasa_firms_missing_data,0,NASA FIRMS lists standard Suomi NPP (VIIRS) data missing on this date,https://firms.modaps.eosdis.nasa.gov/api/missing_data/
+2022-08-05,nasa_firms_missing_data,0,NASA FIRMS lists standard Suomi NPP (VIIRS) data missing on this date,https://firms.modaps.eosdis.nasa.gov/api/missing_data/
+2022-08-06,nasa_firms_missing_data,0,NASA FIRMS lists standard Suomi NPP (VIIRS) data missing on this date,https://firms.modaps.eosdis.nasa.gov/api/missing_data/
+2022-08-07,nasa_firms_missing_data,0,NASA FIRMS lists standard Suomi NPP (VIIRS) data missing on this date,https://firms.modaps.eosdis.nasa.gov/api/missing_data/
+2022-08-08,nasa_firms_missing_data,0,NASA FIRMS lists standard Suomi NPP (VIIRS) data missing on this date,https://firms.modaps.eosdis.nasa.gov/api/missing_data/
+2022-08-09,nasa_firms_missing_data,0,NASA FIRMS lists standard Suomi NPP (VIIRS) data missing on this date,https://firms.modaps.eosdis.nasa.gov/api/missing_data/
+2022-08-10,nasa_firms_missing_data,0,NASA FIRMS lists standard Suomi NPP (VIIRS) data missing on this date,https://firms.modaps.eosdis.nasa.gov/api/missing_data/
+2023-07-26,nasa_modaps_outage,0,"SNPP lock-up outage, July 26-27, 2023",https://modaps.modaps.eosdis.nasa.gov/services/production/outages_suomi_npp.html
+2024-05-30,nasa_firms_missing_data,0,NASA FIRMS lists standard Suomi NPP (VIIRS) data missing on this date,https://firms.modaps.eosdis.nasa.gov/api/missing_data/
+2024-05-31,nasa_firms_missing_data,0,NASA FIRMS lists standard Suomi NPP (VIIRS) data missing on this date,https://firms.modaps.eosdis.nasa.gov/api/missing_data/
+2024-06-01,nasa_firms_missing_data,0,NASA FIRMS lists standard Suomi NPP (VIIRS) data missing on this date,https://firms.modaps.eosdis.nasa.gov/api/missing_data/
+2024-06-02,nasa_firms_missing_data,0,NASA FIRMS lists standard Suomi NPP (VIIRS) data missing on this date,https://firms.modaps.eosdis.nasa.gov/api/missing_data/
+2024-06-03,nasa_firms_missing_data,0,NASA FIRMS lists standard Suomi NPP (VIIRS) data missing on this date,https://firms.modaps.eosdis.nasa.gov/api/missing_data/
+2024-07-10,nasa_firms_missing_data,0,NASA FIRMS lists standard Suomi NPP (VIIRS) data missing on this date,https://firms.modaps.eosdis.nasa.gov/api/missing_data/
+2024-07-11,nasa_firms_missing_data,0,NASA FIRMS lists standard Suomi NPP (VIIRS) data missing on this date,https://firms.modaps.eosdis.nasa.gov/api/missing_data/
+2024-07-12,nasa_firms_missing_data,0,NASA FIRMS lists standard Suomi NPP (VIIRS) data missing on this date,https://firms.modaps.eosdis.nasa.gov/api/missing_data/
+2024-07-13,nasa_firms_missing_data,0,NASA FIRMS lists standard Suomi NPP (VIIRS) data missing on this date,https://firms.modaps.eosdis.nasa.gov/api/missing_data/
+2024-07-14,nasa_firms_missing_data,0,NASA FIRMS lists standard Suomi NPP (VIIRS) data missing on this date,https://firms.modaps.eosdis.nasa.gov/api/missing_data/
+2024-07-15,nasa_firms_missing_data,0,NASA FIRMS lists standard Suomi NPP (VIIRS) data missing on this date,https://firms.modaps.eosdis.nasa.gov/api/missing_data/
+2024-07-24,nasa_modaps_outage,0,"CDP reset anomaly, July 24-29, 2024",https://modaps.modaps.eosdis.nasa.gov/services/production/outages_suomi_npp.html
+2024-07-25,nasa_firms_missing_data,0,NASA FIRMS lists standard Suomi NPP (VIIRS) data missing on this date,https://firms.modaps.eosdis.nasa.gov/api/missing_data/
+2024-07-26,nasa_firms_missing_data,0,NASA FIRMS lists standard Suomi NPP (VIIRS) data missing on this date,https://firms.modaps.eosdis.nasa.gov/api/missing_data/
+2024-07-27,nasa_firms_missing_data,0,NASA FIRMS lists standard Suomi NPP (VIIRS) data missing on this date,https://firms.modaps.eosdis.nasa.gov/api/missing_data/
+2024-07-28,nasa_firms_missing_data,0,NASA FIRMS lists standard Suomi NPP (VIIRS) data missing on this date,https://firms.modaps.eosdis.nasa.gov/api/missing_data/
+2024-09-26,nasa_firms_missing_data,0,NASA FIRMS lists standard Suomi NPP (VIIRS) data missing on this date,https://firms.modaps.eosdis.nasa.gov/api/missing_data/
+2024-11-03,nasa_firms_missing_data,0,NASA FIRMS lists standard Suomi NPP (VIIRS) data missing on this date,https://firms.modaps.eosdis.nasa.gov/api/missing_data/
+2024-11-04,nasa_firms_missing_data,0,NASA FIRMS lists standard Suomi NPP (VIIRS) data missing on this date,https://firms.modaps.eosdis.nasa.gov/api/missing_data/
+2024-11-05,nasa_firms_missing_data,0,NASA FIRMS lists standard Suomi NPP (VIIRS) data missing on this date,https://firms.modaps.eosdis.nasa.gov/api/missing_data/
+2025-07-07,nasa_modaps_outage,0,"L0 data gap, July 7-8, 2025",https://modaps.modaps.eosdis.nasa.gov/services/production/outages_suomi_npp.html

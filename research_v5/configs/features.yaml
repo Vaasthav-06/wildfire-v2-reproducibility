@@ -1,0 +1,261 @@
+version: "5.0"
+base_dataset: "data/v5/dataset_v5_clean.parquet"
+feature_cube_path: "data/v5/feature_cube_v5.npz"
+cell_static_path: "data/v5/cell_static_v5.parquet"
+features_parquet_path: "data/v5/features_v5.parquet"
+missing_policy: "drop_and_report_no_imputation"
+audit_split_used: "train (2018-02-01..2022-12-31, 741,727 eligible rows)"
+principal_feature_count: 36
+
+principal_features:
+  # --- Calendar / Seasonal Cyclical (2) ---
+  - name: "month_sin"
+    dtype: "float32"
+    unit: "dimensionless"
+    physical_range: [-1.0, 1.0]
+    causal_lag_rule: "Deterministic sin(2*pi*month/12) of acq_date calendar month"
+    source: "acq_date"
+  - name: "month_cos"
+    dtype: "float32"
+    unit: "dimensionless"
+    physical_range: [-1.0, 1.0]
+    causal_lag_rule: "Deterministic cos(2*pi*month/12) of acq_date calendar month"
+    source: "acq_date"
+
+  # --- Antecedent Precipitation Proxy (4; strictly <= D-1, 3-snapshot 06+12+15 UTC ERA5 tp) ---
+  - name: "precip_1d_proxy_mm"
+    dtype: "float32"
+    unit: "mm (3-snapshot proxy)"
+    physical_range: [0.0, 500.0]
+    causal_lag_rule: "Sum of ERA5 tp snapshots at 06+12+15 UTC on D-1 (not 24h continuous total)"
+    source: "data/raw/era5/era5_*_accum.nc"
+  - name: "precip_7d_proxy_mm"
+    dtype: "float32"
+    unit: "mm (3-snapshot proxy)"
+    physical_range: [0.0, 2000.0]
+    causal_lag_rule: "7-day rolling sum of 3-snapshot ERA5 tp proxy over [D-7, D-1]"
+    source: "data/raw/era5/era5_*_accum.nc"
+  - name: "precip_30d_proxy_mm"
+    dtype: "float32"
+    unit: "mm (3-snapshot proxy)"
+    physical_range: [0.0, 5000.0]
+    causal_lag_rule: "30-day rolling sum of 3-snapshot ERA5 tp proxy over [D-30, D-1]"
+    source: "data/raw/era5/era5_*_accum.nc"
+  - name: "consecutive_dry_days_proxy"
+    dtype: "float32"
+    unit: "days"
+    physical_range: [0.0, 90.0]
+    causal_lag_rule: "Trailing count of consecutive days ending at D-1 with precip_1d_proxy_mm < 1.0 mm, capped at 90 days"
+    source: "data/raw/era5/era5_*_accum.nc"
+
+  # --- Temperature & Diurnal Dynamics (4; strictly <= D-1) ---
+  - name: "temp_c_d1"
+    dtype: "float32"
+    unit: "degC"
+    physical_range: [-50.0, 60.0]
+    causal_lag_rule: "ERA5 2m air temperature (t2m - 273.15) at 12:00 UTC on D-1"
+    source: "data/raw/era5/era5_*_instant.nc"
+  - name: "temp_diurnal_range_d1"
+    dtype: "float32"
+    unit: "degC"
+    physical_range: [-30.0, 30.0]
+    causal_lag_rule: "ERA5 t2m(15:00 UTC) - t2m(06:00 UTC) on D-1 (afternoon-to-evening thermal swing)"
+    source: "data/raw/era5/era5_*_instant.nc"
+  - name: "temp_mean_7d"
+    dtype: "float32"
+    unit: "degC"
+    physical_range: [-50.0, 60.0]
+    causal_lag_rule: "7-day rolling mean of 12:00 UTC temp_c over [D-7, D-1]"
+    source: "data/raw/era5/era5_*_instant.nc"
+  - name: "temp_max_30d"
+    dtype: "float32"
+    unit: "degC"
+    physical_range: [-50.0, 60.0]
+    causal_lag_rule: "30-day rolling max of 12:00 UTC temp_c over [D-30, D-1]"
+    source: "data/raw/era5/era5_*_instant.nc"
+
+  # --- Atmospheric Moisture, VPD & Wind (7; strictly <= D-1) ---
+  - name: "rh_pct_d1"
+    dtype: "float32"
+    unit: "%"
+    physical_range: [0.0, 100.0]
+    causal_lag_rule: "Magnus relative humidity from 12:00 UTC t2m and d2m on D-1"
+    source: "data/raw/era5/era5_*_instant.nc"
+  - name: "vpd_kpa_d1"
+    dtype: "float32"
+    unit: "kPa"
+    physical_range: [0.0, 20.0]
+    causal_lag_rule: "Tetens vapor pressure deficit from 12:00 UTC temp_c and rh_pct on D-1"
+    source: "data/raw/era5/era5_*_instant.nc"
+  - name: "vpd_mean_7d"
+    dtype: "float32"
+    unit: "kPa"
+    physical_range: [0.0, 20.0]
+    causal_lag_rule: "7-day rolling mean of 12:00 UTC vpd_kpa over [D-7, D-1]"
+    source: "data/raw/era5/era5_*_instant.nc"
+  - name: "vpd_max_14d"
+    dtype: "float32"
+    unit: "kPa"
+    physical_range: [0.0, 20.0]
+    causal_lag_rule: "14-day rolling max of 12:00 UTC vpd_kpa over [D-14, D-1]"
+    source: "data/raw/era5/era5_*_instant.nc"
+  - name: "wind_speed_d1"
+    dtype: "float32"
+    unit: "m/s"
+    physical_range: [0.0, 100.0]
+    causal_lag_rule: "Scalar 10m wind speed sqrt(u10^2 + v10^2) at 12:00 UTC on D-1"
+    source: "data/raw/era5/era5_*_instant.nc"
+  - name: "wind_mean_7d"
+    dtype: "float32"
+    unit: "m/s"
+    physical_range: [0.0, 100.0]
+    causal_lag_rule: "7-day rolling mean of 12:00 UTC scalar wind speed over [D-7, D-1]"
+    source: "data/raw/era5/era5_*_instant.nc"
+  - name: "vpd_wind_d1"
+    dtype: "float32"
+    unit: "kPa*m/s"
+    physical_range: [0.0, 500.0]
+    causal_lag_rule: "Drying-power interaction vpd_kpa_d1 * wind_speed_d1 on D-1"
+    source: "data/raw/era5/era5_*_instant.nc"
+
+  # --- Vegetation Dynamics (3; completed months M-1 and M-2) ---
+  - name: "evi_m1"
+    dtype: "float32"
+    unit: "unitless"
+    physical_range: [-0.2, 1.0]
+    causal_lag_rule: "MODIS MOD13A3.061 EVI for completed calendar month M-1 (0-day availability delay assumption)"
+    source: "data/v2/evi_monthly_cube.npz"
+  - name: "evi_delta_m1_m2"
+    dtype: "float32"
+    unit: "unitless"
+    physical_range: [-1.2, 1.2]
+    causal_lag_rule: "Monthly vegetation greenness change evi(M-1) - evi(M-2); 2018-02 uses MOD13A3_061_2017_12.tif for M-2"
+    source: "data/v2/evi_monthly_cube.npz + wildfire-downloads/evi/gee_monthly/2017_12/MOD13A3_061_2017_12.tif"
+  - name: "evi_anom_m1"
+    dtype: "float32"
+    unit: "unitless"
+    physical_range: [-1.2, 1.2]
+    causal_lag_rule: "evi(M-1) minus cell-calendar-month mean computed strictly from Train M-1 months (2018-01..2022-11)"
+    source: "data/v2/evi_monthly_cube.npz"
+
+  # --- Terrain Geometry (4; static windowed 90m SRTM per 0.25-deg ERA5 cell) ---
+  - name: "elevation_m"
+    dtype: "float32"
+    unit: "m"
+    physical_range: [-500.0, 9000.0]
+    causal_lag_rule: "Static terrain mean elevation from windowed SRTM 90m read"
+    source: "data/raw/srtm_india.tif"
+  - name: "slope_deg"
+    dtype: "float32"
+    unit: "degrees"
+    physical_range: [0.0, 90.0]
+    causal_lag_rule: "Static terrain mean slope (metric gradient) from windowed SRTM 90m read"
+    source: "data/raw/srtm_india.tif"
+  - name: "aspect_sin"
+    dtype: "float32"
+    unit: "dimensionless"
+    physical_range: [-1.0, 1.0]
+    causal_lag_rule: "Static gradient-weighted circular mean sin(aspect) from windowed SRTM 90m read"
+    source: "data/raw/srtm_india.tif"
+  - name: "aspect_cos"
+    dtype: "float32"
+    unit: "dimensionless"
+    physical_range: [-1.0, 1.0]
+    causal_lag_rule: "Static gradient-weighted circular mean cos(aspect) from windowed SRTM 90m read"
+    source: "data/raw/srtm_india.tif"
+
+  # --- Land Cover (10; ESA WorldCover 2021 non-water classes) ---
+  - name: "lc_tree_cover"
+    dtype: "float32"
+    unit: "binary"
+    physical_range: [0.0, 1.0]
+    causal_lag_rule: "Static WorldCover 2021 class 10 (retrospective for 2018-2020 documented)"
+    source: "data/v2/worldcover_2021_era5_v2.parquet"
+  - name: "lc_shrubland"
+    dtype: "float32"
+    unit: "binary"
+    physical_range: [0.0, 1.0]
+    causal_lag_rule: "Static WorldCover 2021 class 20"
+    source: "data/v2/worldcover_2021_era5_v2.parquet"
+  - name: "lc_grassland"
+    dtype: "float32"
+    unit: "binary"
+    physical_range: [0.0, 1.0]
+    causal_lag_rule: "Static WorldCover 2021 class 30"
+    source: "data/v2/worldcover_2021_era5_v2.parquet"
+  - name: "lc_cropland"
+    dtype: "float32"
+    unit: "binary"
+    physical_range: [0.0, 1.0]
+    causal_lag_rule: "Static WorldCover 2021 class 40"
+    source: "data/v2/worldcover_2021_era5_v2.parquet"
+  - name: "lc_built_up"
+    dtype: "float32"
+    unit: "binary"
+    physical_range: [0.0, 1.0]
+    causal_lag_rule: "Static WorldCover 2021 class 50"
+    source: "data/v2/worldcover_2021_era5_v2.parquet"
+  - name: "lc_sparse_veg"
+    dtype: "float32"
+    unit: "binary"
+    physical_range: [0.0, 1.0]
+    causal_lag_rule: "Static WorldCover 2021 class 60"
+    source: "data/v2/worldcover_2021_era5_v2.parquet"
+  - name: "lc_snow_ice"
+    dtype: "float32"
+    unit: "binary"
+    physical_range: [0.0, 1.0]
+    causal_lag_rule: "Static WorldCover 2021 class 70"
+    source: "data/v2/worldcover_2021_era5_v2.parquet"
+  - name: "lc_herbaceous_wetland"
+    dtype: "float32"
+    unit: "binary"
+    physical_range: [0.0, 1.0]
+    causal_lag_rule: "Static WorldCover 2021 class 90"
+    source: "data/v2/worldcover_2021_era5_v2.parquet"
+  - name: "lc_mangroves"
+    dtype: "float32"
+    unit: "binary"
+    physical_range: [0.0, 1.0]
+    causal_lag_rule: "Static WorldCover 2021 class 95"
+    source: "data/v2/worldcover_2021_era5_v2.parquet"
+  - name: "lc_moss_lichen"
+    dtype: "float32"
+    unit: "binary"
+    physical_range: [0.0, 1.0]
+    causal_lag_rule: "Static WorldCover 2021 class 100"
+    source: "data/v2/worldcover_2021_era5_v2.parquet"
+
+  # --- Causal Prior Fire History (2; fixed windows strictly ending at D-2) ---
+  - name: "prior_fire_count_30d"
+    dtype: "float32"
+    unit: "fire-days"
+    physical_range: [0.0, 29.0]
+    causal_lag_rule: "Fixed-window count of retained SNPP fire-detection days in cell during [acq_date - 30d, acq_date - 2d] (includes 2018-01 archive)"
+    source: "data/v5/dataset_v5_clean.parquet + data/raw/fire_archive_SV-C2_761772.csv"
+  - name: "prior_fire_count_365d"
+    dtype: "float32"
+    unit: "fire-days"
+    physical_range: [0.0, 364.0]
+    causal_lag_rule: "Fixed-window count of retained SNPP fire-detection days in cell during [acq_date - 365d, acq_date - 2d] (partial-window cold-start in 2018; LOZO spatial-transfer caveat)"
+    source: "data/v5/dataset_v5_clean.parquet + data/raw/fire_archive_SV-C2_761772.csv"
+
+excluded_features:
+  - name: "latitude"
+    reason: "Excluded from principal_features per P08 to prevent spatial coordinate memorization; retained strictly as metadata/join/audit key."
+  - name: "longitude"
+    reason: "Excluded from principal_features per P08 to prevent spatial coordinate memorization; retained strictly as metadata/join/audit key."
+  - name: "soil_moisture"
+    reason: "Unavailable in local ERA5 NetCDF archives (swvl1/swvl2 not present in data/raw/era5/)."
+  - name: "wind_gust"
+    reason: "Unavailable in local ERA5 NetCDF archives (fg10/i10fg not present in data/raw/era5/)."
+  - name: "ndmi"
+    reason: "Unavailable India-wide locally (exists only for 5 portal reserves in WILDFIRE_WEB/data/imagery/)."
+  - name: "fwi"
+    reason: "Canonical van Wagner FWI requires documented 24h continuous precipitation; local era5_*_accum.nc contains only 06/12/15 UTC snapshots (audit_era5_fwi_provenance.py)."
+  - name: "lc_water"
+    reason: "Constant 0.0 across all 4,694 eligible cells after M1 mainland non-water mask (lc_water == 0.0)."
+  - name: "surface_pressure_hpa_d1"
+    reason: "Pruned during Train-only redundancy audit: Pearson r = -0.9919 (Spearman rho = -0.9709) with elevation_m due to static hydrostatic barometric relationship."
+  - name: "elevation_std_m"
+    reason: "Pruned during Train-only redundancy audit: Pearson r = 0.9418 (Spearman rho = 0.9438) with slope_deg from identical 90m SRTM cell windows."

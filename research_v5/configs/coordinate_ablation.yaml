@@ -1,0 +1,45 @@
+# Future Controlled Experiment Protocol: Coordinate Ablation (P08)
+# STATUS: CONFIG ONLY — NOT EXECUTED under Research V5 single-training constraint.
+# Purpose: Quantify spatial coordinate memorization vs genuine environmental generalization
+# in future multi-run research beyond V5.
+
+version: "5.0"
+status: "future_protocol_not_executed"
+base_config: "research_v5/configs/features.yaml"
+base_dataset: "data/v5/dataset_v5_clean.parquet"
+splits_manifest: "research_v5/manifests/split_manifest.json"
+sampling_config: "research_v5/configs/sampling.yaml"
+model_config: "research_v5/configs/model.yaml"
+evaluation_config: "research_v5/configs/evaluation.yaml"
+seed: 42
+
+arms:
+  - arm_id: "A0_env_only_principal"
+    description: "V5 principal environmental model (36 features, zero raw coordinates)."
+    include_coordinates: false
+    extra_features: []
+    drop_features: []
+  - arm_id: "A1_env_plus_raw_coords"
+    description: "V5 environmental features + raw latitude and longitude (38 features) to measure spatial memorization inflation."
+    include_coordinates: true
+    extra_features: ["latitude", "longitude"]
+    drop_features: []
+  - arm_id: "A2_coords_only"
+    description: "Pure coordinate memorization baseline (latitude, longitude, month_sin, month_cos only)."
+    include_coordinates: true
+    feature_override: ["latitude", "longitude", "month_sin", "month_cos"]
+  - arm_id: "A3_env_no_fire_history"
+    description: "Environmental features without prior_fire_count_30d/365d (34 features) to isolate static/historical recurrence vs dynamic weather/fuel."
+    include_coordinates: false
+    extra_features: []
+    drop_features: ["prior_fire_count_30d", "prior_fire_count_365d"]
+
+required_evaluations:
+  - "Chronological test split (2024-2025) balanced 1:1 and prevalence-aware background"
+  - "Leave-One-Zone-Out (LOZO) across all 6 India-clipped ecological zones (configs/lozo_eval.yaml)"
+  - "Spatial block bootstrap CIs and comparison of A1 vs A0 generalization gap between in-sample and LOZO"
+
+scientific_limitation_note: >
+  Preparing this configuration does NOT establish the empirical effect of raw coordinates
+  or prior-fire-history features in V5; it requires future controlled multi-run training
+  outside the V5 single-training budget.

@@ -1,0 +1,84 @@
+{
+  "source_script": "scripts/train_and_eval_v2.py",
+  "source_sha256": "0cb3b05d8a7f32b17da21eadaae217b3bd9eda08856c90e9655cc9776d1bf589",
+  "config": "configs/pipeline_v2.yaml",
+  "config_sha256": "8b8a11cc740d16b31948f37ec13f465acf8d37cbab40e07d05fcbcea8f042bee",
+  "main": {
+    "fit_dates": "2018-02-01..2022-12-31",
+    "validation_dates": "2023-01-01..2023-09-30",
+    "isotonic_and_threshold_fit_dates": "2023-10-01..2023-12-31",
+    "test_dates": "2024-01-01..2025-12-31",
+    "thresholds": {
+      "Logistic Regression": {
+        "balanced": 0.4081632653061224,
+        "high_precision": 0.8333333333333334
+      },
+      "Random Forest": {
+        "balanced": 0.4354322305229455,
+        "high_precision": 0.7160883280757098
+      },
+      "XGBoost": {
+        "balanced": 0.4219409282700422,
+        "high_precision": 0.7330677290836654
+      },
+      "LightGBM": {
+        "balanced": 0.44,
+        "high_precision": 0.7346938775510204
+      },
+      "CatBoost": {
+        "balanced": 0.4240663900414939,
+        "high_precision": 0.7356321839080459
+      },
+      "Forward Stack": {
+        "balanced": 0.4418604651162791,
+        "high_precision": 0.7231800766283525
+      },
+      "XGBoost (Web-14 Baseline)": {
+        "balanced": 0.4876847290640395,
+        "high_precision": 0.4876847290640395
+      },
+      "XGBoost (WorldCover-20, 100% India)": {
+        "balanced": 0.4333333333333333,
+        "high_precision": 0.7069651741293532
+      }
+    },
+    "saved_test_prediction_file": "results/v2/test_predictions_v2.parquet"
+  },
+  "dcns_ru": {
+    "fit_dates": "2018-02-01..2023-12-31",
+    "validation_dates": null,
+    "calibration_dates": null,
+    "test_dates": "2024-01-01..2025-12-31",
+    "threshold": 0.5,
+    "includes_main_validation_and_calibration_dates_in_fit": true,
+    "saved_row_level_predictions": false,
+    "saved_model_files": false,
+    "strategies": [
+      "DCNS (1:1 date-matched)",
+      "Random-Uniform (RU)"
+    ],
+    "results_file": "results/v2/tables/sampling_comparison_overall.csv"
+  },
+  "lozo": {
+    "fit_dates": "2018-02-01..2023-12-31",
+    "validation_dates": null,
+    "calibration_dates": null,
+    "test_dates": "2024-01-01..2025-12-31",
+    "threshold": 0.5,
+    "includes_main_validation_and_calibration_dates_in_fit": true,
+    "train_row_cap": 500000,
+    "spatial_buffer_degrees": 0.5,
+    "saved_row_level_predictions": false,
+    "saved_fold_models": false,
+    "zones": [
+      "Central_Dry_Deciduous",
+      "North_East_Moist",
+      "Western_Himalaya",
+      "Peninsular_Coast_Ghats",
+      "Indo_Gangetic_Plains",
+      "Rajasthan_Arid"
+    ],
+    "results_file": "results/v2/tables/lozo_results.csv"
+  },
+  "interpretation": "Side experiments do not fit isotonic mappings or select thresholds; they use a fixed 0.5 raw-score threshold. Their aggregates are historical and cannot be independently reconstructed without retraining."
+}

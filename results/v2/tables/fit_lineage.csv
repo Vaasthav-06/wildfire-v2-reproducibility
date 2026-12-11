@@ -1,0 +1,5 @@
+stage,start,end,rows,positives,controls,seed
+Train (Base learners + ForwardStack OOF),2018-02-01,2022-12-31,1111276,555638,555638,42
+Validation (Principal model selection),2023-01-01,2023-09-30,193792,96896,96896,42
+Calibration (Isotonic + thresholds),2023-10-01,2023-12-31,55314,27657,27657,42
+Untouched Test (Single final scoring),2024-01-01,2025-12-31,510308,255154,255154,42

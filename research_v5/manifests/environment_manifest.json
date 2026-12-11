@@ -1,0 +1,334 @@
+{
+  "manifest_version": "5.0",
+  "generated_utc": "2026-12-10T10:34:35Z",
+  "readiness_status": "READY",
+  "model_training_executed": false,
+  "test_labels_inspected": false,
+  "single_final_training_command": ".\\venv\\Scripts\\python.exe -B -m scripts.v5_train --config-dir research_v5/configs",
+  "seed": 42,
+  "environment": {
+    "python_version": "3.12.10",
+    "python_full": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "os_platform": "Windows-11-10.0.26300-SP0",
+    "os_name": "nt",
+    "machine": "AMD64",
+    "seed": 42,
+    "dependencies": {
+      "numpy": "1.26.4",
+      "pandas": "2.1.4",
+      "scikit-learn": "1.4.2",
+      "scipy": "1.12.0",
+      "pyarrow": "24.0.0",
+      "xgboost": "3.3.0",
+      "lightgbm": "4.6.0",
+      "catboost": "1.2.10",
+      "shap": "0.49.1",
+      "rasterio": "1.4.4",
+      "xarray": "2025.6.1",
+      "netCDF4": "1.7.4",
+      "PyYAML": "6.0.3",
+      "joblib": "1.5.3",
+      "matplotlib": "3.11.0"
+    },
+    "gpu_status": {
+      "xgboost_version": "3.3.0",
+      "xgboost_cuda_compiled": true,
+      "nvidia_smi_available": true,
+      "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "cuda_ready": true
+    },
+    "memory_status": {
+      "process_rss_gb": 0.554,
+      "process_peak_rss_gb": 0.899,
+      "system_total_ram_gb": 15.288,
+      "system_avail_ram_gb": 4.933,
+      "vram_total_gb": 5.997,
+      "vram_free_gb": 5.177,
+      "vram_used_gb": 0.605
+    },
+    "numpy_ndarray_size_changed_warning": true,
+    "captured_import_warnings": [
+      "PendingDeprecationWarning: The set_bad function will be deprecated in a future version. Use cmap.with_extremes(bad=...) or Colormap(bad=...) instead.",
+      "PendingDeprecationWarning: The set_over function will be deprecated in a future version. Use cmap.with_extremes(over=...) or Colormap(over=...) instead.",
+      "PendingDeprecationWarning: The set_under function will be deprecated in a future version. Use cmap.with_extremes(under=...) or Colormap(under=...) instead.",
+      "RuntimeWarning: numpy.ndarray size changed, may indicate binary incompatibility. Expected 16 from C header, got 96 from PyObject"
+    ]
+  },
+  "checks": {
+    "deliverables": {
+      "passed": true,
+      "missing": []
+    },
+    "configs_and_manifests": {
+      "passed": true,
+      "errors": [],
+      "zero_date_overlap": true,
+      "2026_evaluation_status": "ineligible_locally_document_only",
+      "dataset_manifest_version": "5.0",
+      "split_manifest_version": "5.0"
+    },
+    "cross_agent_interfaces": {
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "features_count": 36,
+      "features_dtype": "float32",
+      "sampling_v5_train_rows": 2033961,
+      "background_eval_v5_rows": 616005,
+      "background_eval_v5_date_bounds": [
+        "2024-01-01",
+        "2025-12-31"
+      ],
+      "sample_weights_v5_split_rows": {
+        "train": 2033961,
+        "test": 1117015,
+        "val": 190248,
+        "cal": 54416
+      },
+      "zone_map_cells": 4694,
+      "results_files": [
+        "README.md",
+        "calibration_metrics.schema.json",
+        "final_metrics.schema.json",
+        "regional_metrics.schema.json",
+        "seasonal_metrics.schema.json"
+      ],
+      "v5_model_pkl_present": false
+    },
+    "dry_runs": {
+      "passed": true,
+      "errors": [],
+      "v5_train_dry_run": {
+        "returncode": 0,
+        "elapsed_seconds": 41.64,
+        "status": "DRY_RUN_PASSED",
+        "model_training_executed": false,
+        "train_shape": [
+          2033961,
+          36
+        ],
+        "val_shape": [
+          190248,
+          36
+        ],
+        "w_total_stats": {
+          "dtype": "float32",
+          "min": 0.418411,
+          "mean": 1.187477,
+          "p95": 2.484081,
+          "max": 7.281657,
+          "sum": 2415281.25,
+          "pos_weight_sum": 515076.88,
+          "neg_weight_sum": 1900205.0
+        },
+        "memory_check": {
+          "at_start": {
+            "process_rss_gb": 0.163,
+            "process_peak_rss_gb": 0.165,
+            "system_total_ram_gb": 15.288,
+            "system_avail_ram_gb": 4.722,
+            "vram_total_gb": 5.997,
+            "vram_free_gb": 5.177,
+            "vram_used_gb": 0.605
+          },
+          "after_materialization": {
+            "process_rss_gb": 0.833,
+            "process_peak_rss_gb": 1.534,
+            "system_total_ram_gb": 15.288,
+            "system_avail_ram_gb": 4.222,
+            "vram_total_gb": 5.997,
+            "vram_free_gb": 5.177,
+            "vram_used_gb": 0.605
+          },
+          "analytical_training_estimate": {
+            "n_train_plus_val_rows": 2224209,
+            "n_features": 36,
+            "est_x_float32_gb": 0.298,
+            "est_quantile_dmatrix_gb": 0.145,
+            "est_standard_dmatrix_gb": 0.385,
+            "est_peak_rss_quantile_dmatrix_gb": 0.893,
+            "est_peak_rss_standard_dmatrix_gb": 1.133,
+            "est_peak_vram_quantile_dmatrix_gb": 0.245
+          },
+          "max_rss_gb_limit": 3.5,
+          "max_vram_gb_limit": 5.0,
+          "within_rss_budget": true,
+          "within_vram_budget": true
+        },
+        "max_rss_gb_limit": 3.5,
+        "max_vram_gb_limit": 5.0
+      },
+      "v5_evaluate_dry_run": {
+        "returncode": 0,
+        "elapsed_seconds": 5.9,
+        "status": "DRY_RUN_PASSED",
+        "winner_calibrator": "isotonic",
+        "thr_balanced": 0.4349442379182156,
+        "thr_high_prec": 0.7451713973418096,
+        "schema_validated_rows": {
+          "final_metrics": 4,
+          "regional_metrics": 14,
+          "seasonal_metrics": 56,
+          "calibration_metrics": 120
+        },
+        "results_dir_untouched": true
+      },
+      "v5_evaluate_no_model_guard_exit_code": 2
+    },
+    "preserved_assets": {
+      "passed": true,
+      "errors": [],
+      "git_branch": "research-v5-prep",
+      "checkpoint_tag_present": true,
+      "modified_preserved_paths": [],
+      "verified_upstream_hashes": {
+        "data/v2/dataset_v2.parquet": {
+          "sha256": "53894c164ab8db3ba5558f60cbf1fa8a407b40b5bcbbd2fe0e47c806cab57b35",
+          "matches_dataset_manifest": true
+        },
+        "WILDFIRE_WEB/data/india.geojson": {
+          "sha256": "645a526041b221b6e597352b2061f193435f778e9095aba6ee8e98c6a3bca1e6",
+          "matches_dataset_manifest": true
+        },
+        "data/v2/worldcover_2021_era5_v2.parquet": {
+          "sha256": "9be36835cc9e575430810328d4e171870bfb5198303d5c71adaf76f795de418e",
+          "matches_dataset_manifest": true
+        }
+      }
+    },
+    "test_gate": {
+      "executed": true,
+      "passed": true,
+      "errors": [],
+      "unittest": {
+        "command": "C:\\dev\\wildfire_v2\\venv\\Scripts\\python.exe -B -m unittest discover -s tests -v",
+        "returncode": 0,
+        "elapsed_seconds": 47.61,
+        "tail": [
+          "",
+          "----------------------------------------------------------------------",
+          "Ran 29 tests in 42.320s",
+          "",
+          "OK"
+        ]
+      },
+      "verify_serving_v2": {
+        "command": "C:\\dev\\wildfire_v2\\venv\\Scripts\\python.exe -B -m scripts.verify_serving_v2",
+        "returncode": 0,
+        "elapsed_seconds": 15.09,
+        "tail": [
+          "\u001b[32m2026-12-10 16:04:34.221\u001b[0m | \u001b[1mINFO    \u001b[0m | \u001b[36m__main__\u001b[0m:\u001b[36mmain\u001b[0m:\u001b[36m75\u001b[0m - \u001b[1mParity OK [corbett]: v2=0.9082 == web=0.9082\u001b[0m",
+          "\u001b[32m2026-12-10 16:04:34.364\u001b[0m | \u001b[1mINFO    \u001b[0m | \u001b[36m__main__\u001b[0m:\u001b[36mmain\u001b[0m:\u001b[36m75\u001b[0m - \u001b[1mParity OK [jyotikuchi]: v2=0.7232 == web=0.7232\u001b[0m",
+          "\u001b[32m2026-12-10 16:04:34.490\u001b[0m | \u001b[1mINFO    \u001b[0m | \u001b[36m__main__\u001b[0m:\u001b[36mmain\u001b[0m:\u001b[36m75\u001b[0m - \u001b[1mParity OK [laisong]: v2=0.7018 == web=0.7018\u001b[0m",
+          "\u001b[32m2026-12-10 16:04:34.613\u001b[0m | \u001b[1mINFO    \u001b[0m | \u001b[36m__main__\u001b[0m:\u001b[36mmain\u001b[0m:\u001b[36m75\u001b[0m - \u001b[1mParity OK [similipal]: v2=0.9298 == web=0.9298\u001b[0m",
+          "\u001b[32m2026-12-10 16:04:35.128\u001b[0m | \u001b[1mINFO    \u001b[0m | \u001b[36m__main__\u001b[0m:\u001b[36mmain\u001b[0m:\u001b[36m105\u001b[0m - \u001b[1mServing parity & timing verified across all 5 reserves -> C:\\dev\\wildfire_v2\\results\\v2\\serving_parity_check.json\u001b[0m"
+        ]
+      }
+    }
+  },
+  "sha256_hashes": {
+    "data_v5": {
+      "data/v5/background_eval_v5.parquet": {
+        "size_bytes": 3754459,
+        "sha256": "7f7d91ef7cbcfbdd9601c744f5b90f57e74ac961a92c97f6a7ea8776118919a5"
+      },
+      "data/v5/cell_static_v5.parquet": {
+        "size_bytes": 185025,
+        "sha256": "4a6db82fa77793d3e15ff7dd5bb234029b458740b575656900b628440fa46f00"
+      },
+      "data/v5/cell_zone_map_v5.parquet": {
+        "size_bytes": 36215,
+        "sha256": "3154d077ca485f3b6b01029604a2ad50078d05e05f7c120c8b37b496b8ff39ac"
+      },
+      "data/v5/dataset_v5_clean.parquet": {
+        "size_bytes": 50170585,
+        "sha256": "02bd27775ce8bcc8e535c85c9494ec7d82f49e05b35decdc83f9cb8c2d402e3b"
+      },
+      "data/v5/dcns_ratio_distributions.json": {
+        "size_bytes": 16027,
+        "sha256": "fdf127cc7a5a145843fcc9e466d346606326e9a55d0d4cc4156edc4714a19169"
+      },
+      "data/v5/feature_cube_v5.npz": {
+        "size_bytes": 519050653,
+        "sha256": "c5076625ff30b1c8bd33ee7817b757d7071b6f5c0789352b3dee1e6e38bf8b13"
+      },
+      "data/v5/features_v5.parquet": {
+        "size_bytes": 88503887,
+        "sha256": "813915999bb3823430d645ae85eed514c850422fa764a2582868686fc09c2363"
+      },
+      "data/v5/regional_eval_v5.parquet": {
+        "size_bytes": 5170092,
+        "sha256": "31b3c4e84f1a21136d701d91fac1bd95a44931dee7666f2152d004980fec0f86"
+      },
+      "data/v5/regional_weight_table_v5.parquet": {
+        "size_bytes": 9111,
+        "sha256": "454a253a87874b15e085442cbc521cb9236c1f3d546f59a0cda22152c0d26029"
+      },
+      "data/v5/sample_weights_v5.parquet": {
+        "size_bytes": 18039855,
+        "sha256": "3666628e69ecd89fd5d514e8c5d05d75f8491195df7f14cfffbca263c17aeb9c"
+      },
+      "data/v5/sampling_v5_train.parquet": {
+        "size_bytes": 10642757,
+        "sha256": "4c3baeefda7cd253d15201d613ebdc9c0449f11dd0888e17c5e3bc13b0b3ae73"
+      }
+    },
+    "configs": {
+      "research_v5/configs/coordinate_ablation.yaml": {
+        "size_bytes": 2265,
+        "sha256": "3286a117b5feb8a1c72820c67dfd473ed4b28ba44de3c1ef3ad596a1754b411a"
+      },
+      "research_v5/configs/evaluation.yaml": {
+        "size_bytes": 2717,
+        "sha256": "8802731043afbbca11f926d8057f23f4a02cac4ebdc3762b43bb554f1609b231"
+      },
+      "research_v5/configs/features.yaml": {
+        "size_bytes": 10974,
+        "sha256": "2bc4fcb00d2948cbc4efeb277b806635bfd7200c17596fc526360558c30f9bec"
+      },
+      "research_v5/configs/lozo_eval.yaml": {
+        "size_bytes": 4427,
+        "sha256": "efcdea8f2d657f20d611e18eafdd16c2bf1c95b2308a114c8a77100c58a1a933"
+      },
+      "research_v5/configs/model.yaml": {
+        "size_bytes": 4718,
+        "sha256": "29ef511f9948aa4207909949dfefd99f698d34b09d6675eaf8290079398d4da8"
+      },
+      "research_v5/configs/sampling.yaml": {
+        "size_bytes": 2727,
+        "sha256": "fdd58ef314c4fb82befda501f469bc91850f8fcfa7cda456ffec0068ca14d7da"
+      }
+    },
+    "manifests_and_schemas": {
+      "research_v5/manifests/dataset_manifest.json": {
+        "size_bytes": 15858,
+        "sha256": "30683d52269cc4450c6ccf254e7fb7f479a1152486180896d99daecc738c0b4f"
+      },
+      "research_v5/manifests/split_manifest.json": {
+        "size_bytes": 964,
+        "sha256": "c84eeb6094789e484bea815148c026d3c39bd52203bf5e224c324067cde56cc0"
+      },
+      "research_v5/artifacts/checkpoints/checkpoint_policy.json": {
+        "size_bytes": 1106,
+        "sha256": "e423bac35bda1b4d1f95a08352f9c8a435ba8487a4aa6027bfc85e6ef7e47627"
+      },
+      "research_v5/results/calibration_metrics.schema.json": {
+        "size_bytes": 1278,
+        "sha256": "5c9792f6f26e0fe1a72274e5f626c2e7a91433ea43b067897e5409b2687d017f"
+      },
+      "research_v5/results/final_metrics.schema.json": {
+        "size_bytes": 2201,
+        "sha256": "b2fcd1198035b0b042f511c6129421aabf616cb39658b929000383762f331593"
+      },
+      "research_v5/results/regional_metrics.schema.json": {
+        "size_bytes": 1335,
+        "sha256": "1857bdf31a68d1a43d9fc30974dd1b8d646149437af129f3a2fc00665f861200"
+      },
+      "research_v5/results/seasonal_metrics.schema.json": {
+        "size_bytes": 1216,
+        "sha256": "6d778315b4efdc26b8cb0773bcfd1dbc24bcf24145a816b22a4df7d096977f01"
+      }
+    }
+  },
+  "verification_elapsed_seconds": 122.48
+}

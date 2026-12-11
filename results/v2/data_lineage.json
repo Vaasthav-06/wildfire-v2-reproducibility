@@ -1,0 +1,100 @@
+{
+  "seed": 42,
+  "grid_metadata": {
+    "grid_id": "83888653e5590676",
+    "grid_version": "2.1",
+    "axis_hashes": {
+      "latitude": "774980028268ca17e7f579ff5679f4899d60bba343ae4361ae767c41c39974a6",
+      "longitude": "198d5faee136fb00d1fe64cdeabc1f70cc534ec7e9626ed854b3592a5725442d"
+    },
+    "longitude_convention": "[-180,180]; no implicit wrapping",
+    "tie_rule": "lower coordinate",
+    "boundary_rule": "inclusive half-cell outer edges"
+  },
+  "vrt_metadata": {
+    "vrt_path": "C:\\dev\\wildfire_v2\\data\\v2\\esa_landcover_india_v2.vrt",
+    "tile_count": 17,
+    "bounds": [
+      68.09993421617474,
+      7.999946762726399,
+      97.40001434371595,
+      38.51922039387461
+    ]
+  },
+  "firms_audit": {
+    "sources": [
+      {
+        "label": "SNPP_2018_2023",
+        "path": "C:\\dev\\wildfire_v2\\data\\raw\\fire_archive_SV-C2_761772.csv",
+        "raw_rows": 3621113,
+        "after_date_window": 3581030,
+        "after_india_landmass": 3580686
+      },
+      {
+        "label": "SNPP_2024",
+        "path": "C:\\dev\\wildfire_v2\\wildfire-downloads\\firms\\DL_FIRE_SV-C2_862435\\fire_archive_SV-C2_862435.csv",
+        "raw_rows": 552312,
+        "after_date_window": 552312,
+        "after_india_landmass": 552252
+      },
+      {
+        "label": "SNPP_2025",
+        "path": "C:\\dev\\wildfire_v2\\wildfire-downloads\\firms\\DL_FIRE_SV-C2_862437\\fire_archive_SV-C2_862437.csv",
+        "raw_rows": 646376,
+        "after_date_window": 646376,
+        "after_india_landmass": 646332
+      }
+    ],
+    "totals": {
+      "combined_landmass_detections": 4779270,
+      "all_detection_cell_days_for_exclusion": 1155079,
+      "after_confidence_filter": 3954594,
+      "after_frp_filter": 3523508,
+      "unique_positive_cell_days": 942113,
+      "distinct_fire_dates": 2852,
+      "distinct_fire_cells": 4516
+    }
+  },
+  "dropped_positives_missing_evi_or_era5": 6768,
+  "final_rows": 1870690,
+  "final_positives": 935345,
+  "final_controls": 935345,
+  "lc_covered_rows": 1870690,
+  "lc_covered_pct": 100.0,
+  "split_counts": {
+    "train": {
+      "start": "2018-02-01",
+      "end": "2022-12-31",
+      "total_rows": 1111276,
+      "positives": 555638,
+      "controls": 555638,
+      "lc_covered_pct": 100.0
+    },
+    "val": {
+      "start": "2023-01-01",
+      "end": "2023-09-30",
+      "total_rows": 193792,
+      "positives": 96896,
+      "controls": 96896,
+      "lc_covered_pct": 100.0
+    },
+    "cal": {
+      "start": "2023-10-01",
+      "end": "2023-12-31",
+      "total_rows": 55314,
+      "positives": 27657,
+      "controls": 27657,
+      "lc_covered_pct": 100.0
+    },
+    "test": {
+      "start": "2024-01-01",
+      "end": "2025-12-31",
+      "total_rows": 510308,
+      "positives": 255154,
+      "controls": 255154,
+      "lc_covered_pct": 100.0
+    }
+  },
+  "web_spatial_cache": "C:\\dev\\wildfire_v2\\data\\v2\\india_spatial_grid_v2.parquet",
+  "elapsed_seconds": 147.51
+}

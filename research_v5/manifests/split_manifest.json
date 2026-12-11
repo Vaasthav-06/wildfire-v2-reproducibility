@@ -1,0 +1,39 @@
+{
+  "manifest_version": "5.0",
+  "splits": {
+    "train": {
+      "start": "2018-02-01",
+      "end": "2022-12-31",
+      "rows": 741755,
+      "positives": 545144,
+      "controls": 196611,
+      "role": "model_fit"
+    },
+    "val": {
+      "start": "2023-01-01",
+      "end": "2023-09-30",
+      "rows": 127393,
+      "positives": 95129,
+      "controls": 32264,
+      "role": "early_stopping_and_calibrated_threshold_selection"
+    },
+    "cal": {
+      "start": "2023-10-01",
+      "end": "2023-12-31",
+      "rows": 38295,
+      "positives": 27208,
+      "controls": 11087,
+      "role": "post_hoc_calibrator_fit_and_selection"
+    },
+    "test": {
+      "start": "2024-01-01",
+      "end": "2025-12-31",
+      "rows": 337650,
+      "positives": 250526,
+      "controls": 87124,
+      "role": "untouched_final_eval"
+    }
+  },
+  "zero_date_overlap": true,
+  "2026_evaluation_status": "ineligible_locally_document_only"
+}

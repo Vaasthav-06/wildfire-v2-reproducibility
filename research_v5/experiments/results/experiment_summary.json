@@ -1,0 +1,14 @@
+{
+  "status": "EXPERIMENTS_COMPLETE",
+  "lozo_folds_completed": 6,
+  "chrono_arms_completed": 4,
+  "ablation_lozo_fits_completed": 24,
+  "results_files": [
+    "research_v5\\experiments\\results\\ablation_chrono_results.csv",
+    "research_v5\\experiments\\results\\ablation_lozo_results.csv",
+    "research_v5\\experiments\\results\\ablation_lozo_summary.csv",
+    "research_v5\\experiments\\results\\ablation_paired_contrasts.csv",
+    "research_v5\\experiments\\results\\lozo_results.csv",
+    "research_v5\\experiments\\results\\lozo_vs_regional_comparison.csv"
+  ]
+}

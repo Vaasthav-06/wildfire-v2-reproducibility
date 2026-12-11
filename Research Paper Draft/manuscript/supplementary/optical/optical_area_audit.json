@@ -1,0 +1,25 @@
+{
+  "scope": "legacy exported rasters and polygons only; not matched-season validation",
+  "pixel_area_ha": 0.01,
+  "observed_pixels": 5969,
+  "observed_area_ha": 59.69,
+  "ndvi_decline_pixels": 1526,
+  "ndvi_decline_area_ha": 15.26,
+  "strong_decline_pixels": 628,
+  "dated_pixels": 722,
+  "dated_by_year": {
+    "2022": 466,
+    "2023": 24,
+    "2024": 80,
+    "2025": 65,
+    "2026": 87
+  },
+  "monitoring_grids": 78,
+  "grid_centres_inside_regional_boundary": 63,
+  "grid_flagged_area_ha": 4.050612135901358,
+  "top10_grid_flagged_area_ha": 1.91549274862252,
+  "retained_patches": 15,
+  "retained_patch_area_ha": 1.383499851547745,
+  "original_aoi_recovered": false,
+  "matched_may_august_composites_available": false
+}

@@ -1,0 +1,57 @@
+[
+  {
+    "file": "v2_dataset.parquet",
+    "bytes": 68864145,
+    "sha256": "53894c164ab8db3ba5558f60cbf1fa8a407b40b5bcbbd2fe0e47c806cab57b35"
+  },
+  {
+    "file": "v2_forward_stack.pkl",
+    "bytes": 216400709,
+    "sha256": "276218e40f87fdd08d1d14e7af86dff575df2cc75d1905ad1ae424265da457d3"
+  },
+  {
+    "file": "v2_ru_controls.parquet",
+    "bytes": 21840372,
+    "sha256": "7a7d8bf719c6fd88f25b37e7f8262e234b8c42e62e53a84ba2773a589591d7a4"
+  },
+  {
+    "file": "v2_split_row_ids.parquet",
+    "bytes": 19996363,
+    "sha256": "cdb13e352b3b395b8b9b5c922976961a62738edc77c60e44eeda8192467844cb"
+  },
+  {
+    "file": "v2_test_predictions.parquet",
+    "bytes": 5078200,
+    "sha256": "68534ba52ee5ee66ac04f6a2bf4211ecbd38486edd78d467da7190b44439fd60"
+  },
+  {
+    "file": "v5_background_eval.parquet",
+    "bytes": 3754459,
+    "sha256": "7f7d91ef7cbcfbdd9601c744f5b90f57e74ac961a92c97f6a7ea8776118919a5"
+  },
+  {
+    "file": "v5_clean_dataset.parquet",
+    "bytes": 50170585,
+    "sha256": "02bd27775ce8bcc8e535c85c9494ec7d82f49e05b35decdc83f9cb8c2d402e3b"
+  },
+  {
+    "file": "v5_experiment_predictions.zip",
+    "bytes": 70841881,
+    "sha256": "2039eb268f87a010ca7bcc2027a732fd23eb481e5b44e99459202badad7bb44b"
+  },
+  {
+    "file": "v5_features.parquet",
+    "bytes": 88503887,
+    "sha256": "813915999bb3823430d645ae85eed514c850422fa764a2582868686fc09c2363"
+  },
+  {
+    "file": "v5_model.pkl",
+    "bytes": 2944702,
+    "sha256": "47810b0aa2a58207dbe417a1dc8364e5ae66e2d03f021c6faca5627d85bf7dde"
+  },
+  {
+    "file": "v5_sampling_train.parquet",
+    "bytes": 10642757,
+    "sha256": "4c3baeefda7cd253d15201d613ebdc9c0449f11dd0888e17c5e3bc13b0b3ae73"
+  }
+]

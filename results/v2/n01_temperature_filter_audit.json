@@ -1,0 +1,43 @@
+{
+  "total_2024_2025_positives": 255154,
+  "total_himalayan_box_positives": 21753,
+  "himalayan_positives_temp_le_15c_suppressed": 4599,
+  "suppressed_but_caught_by_v2_model": 1555,
+  "by_region": [
+    {
+      "region": "Kashmir & Ladakh",
+      "test_positives_total": 3696,
+      "test_positives_temp_le_15c": 1385,
+      "pct_positives_forced_zero": 37.47,
+      "cold_positives_caught_by_v2_model": 313
+    },
+    {
+      "region": "Himachal Pradesh",
+      "test_positives_total": 7514,
+      "test_positives_temp_le_15c": 2067,
+      "pct_positives_forced_zero": 27.51,
+      "cold_positives_caught_by_v2_model": 798
+    },
+    {
+      "region": "Uttarakhand",
+      "test_positives_total": 8895,
+      "test_positives_temp_le_15c": 2238,
+      "pct_positives_forced_zero": 25.16,
+      "cold_positives_caught_by_v2_model": 1038
+    },
+    {
+      "region": "Sikkim",
+      "test_positives_total": 131,
+      "test_positives_temp_le_15c": 33,
+      "pct_positives_forced_zero": 25.19,
+      "cold_positives_caught_by_v2_model": 4
+    },
+    {
+      "region": "Arunachal Pradesh",
+      "test_positives_total": 4779,
+      "test_positives_temp_le_15c": 646,
+      "pct_positives_forced_zero": 13.52,
+      "cold_positives_caught_by_v2_model": 156
+    }
+  ]
+}

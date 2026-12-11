@@ -1,0 +1,58 @@
+{
+  "parity_checks": [
+    {
+      "reserve": "kukrail",
+      "lat": 26.905,
+      "lon": 80.982,
+      "v2_api_prob": 0.7232,
+      "wildfire_web_prob": 0.72318,
+      "abs_diff": 1.992e-05,
+      "risk_tier": "extreme"
+    },
+    {
+      "reserve": "corbett",
+      "lat": 29.452,
+      "lon": 79.213,
+      "v2_api_prob": 0.9082,
+      "wildfire_web_prob": 0.908184,
+      "abs_diff": 1.637e-05,
+      "risk_tier": "extreme"
+    },
+    {
+      "reserve": "jyotikuchi",
+      "lat": 26.155,
+      "lon": 91.72,
+      "v2_api_prob": 0.7232,
+      "wildfire_web_prob": 0.72318,
+      "abs_diff": 1.992e-05,
+      "risk_tier": "extreme"
+    },
+    {
+      "reserve": "laisong",
+      "lat": 25.852,
+      "lon": 92.912,
+      "v2_api_prob": 0.7018,
+      "wildfire_web_prob": 0.701778,
+      "abs_diff": 2.161e-05,
+      "risk_tier": "extreme"
+    },
+    {
+      "reserve": "similipal",
+      "lat": 21.75,
+      "lon": 86.25,
+      "v2_api_prob": 0.9298,
+      "wildfire_web_prob": 0.929782,
+      "abs_diff": 1.792e-05,
+      "risk_tier": "extreme"
+    }
+  ],
+  "serving_benchmark_1000_cells_ms": {
+    "note": "Offline feature preparation + model scoring + FRI only; excludes Open-Meteo network fetch",
+    "hardware": "AMD64 Family 25 Model 116 Stepping 1, AuthenticAMD",
+    "warmup_runs": 1,
+    "repeats": 5,
+    "feature_prep_mean_ms": 8.35,
+    "model_scoring_mean_ms": 75.03,
+    "total_local_mean_ms": 83.37
+  }
+}

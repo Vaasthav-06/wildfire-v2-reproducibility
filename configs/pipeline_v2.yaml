@@ -1,0 +1,138 @@
+# Central configuration for the unified Wildfire v2 ML and serving pipeline.
+# All paths are relative to the repository root unless set as absolute paths.
+
+project:
+  name: "Wildfire Risk Classification India v2"
+  random_seed: 42
+  use_gpu: true
+
+paths:
+  # Input raw archives (read-only; never overwritten)
+  firms_sources:
+    - path: "data/raw/fire_archive_SV-C2_761772.csv"
+      label: "SNPP_2018_2023"
+    - path: "wildfire-downloads/firms/DL_FIRE_SV-C2_862435/fire_archive_SV-C2_862435.csv"
+      label: "SNPP_2024"
+    - path: "wildfire-downloads/firms/DL_FIRE_SV-C2_862437/fire_archive_SV-C2_862437.csv"
+      label: "SNPP_2025"
+  era5_dir: "data/raw/era5"
+  evi_dir: "data/raw/evi"
+  srtm_path: "data/raw/srtm_india.tif"
+  worldcover_tiles_dir: "data/raw/Wildfire_Data_Exports"
+
+  # Portal / Stage 2 reserve data inside WILDFIRE_WEB (read directly, never copied)
+  web_root: "WILDFIRE_WEB"
+  web_imagery_dir: "WILDFIRE_WEB/data/imagery"
+  web_boundaries_dir: "WILDFIRE_WEB/frontend/public/gis/boundaries"
+
+  # Unified v2 outputs (never overwrite legacy data/processed or models/)
+  data_v2_dir: "data/v2"
+  models_v2_dir: "models/v2"
+  results_v2_dir: "results/v2"
+  logs_dir: "logs"
+
+data_build:
+  # Start in 2018-02-01 because local AppEEARS MOD13A3.061 EVI starts in 2018-01,
+  # and we strictly require a completed prior calendar month (M-1) EVI composite.
+  start_date: "2018-02-01"
+  end_date: "2025-12-31"
+  era5_hour_utc: 12
+  weather_lag_days: 1
+  min_confidence: ["n", "h", "nominal", "high"]
+  min_frp_mw: 1.0
+  exclusion_cells: 1
+  temporal_buffer_days: 0
+  # How pixels outside the 17 retained WorldCover tiles are encoded in the 20-feature schema:
+  # All 11 lc_* columns stay 0.0 and lc_covered=False is recorded in metadata.
+  allow_uncovered_worldcover: true
+
+splits:
+  # Strict chronological partition (zero overlap; 2024-2025 untouched for final test)
+  train_start: "2018-02-01"
+  train_end: "2022-12-31"
+  val_start: "2023-01-01"
+  val_end: "2023-09-30"
+  cal_start: "2023-10-01"
+  cal_end: "2023-12-31"
+  test_start: "2024-01-01"
+  test_end: "2025-12-31"
+
+training:
+  # Subsample fraction for CPU RandomForest so expanding ForwardStack folds never exceed n_samples
+  rf_max_samples_frac: 0.45
+  rf_n_estimators: 150
+  rf_max_depth: 18
+  gbdt_n_estimators: 300
+  forward_stack_splits: 4
+  target_precision_min: 0.85
+  bootstrap_iterations: 100
+  shap_background_rows: 1000
+  shap_eval_rows: 2000
+
+lozo:
+  max_train_rows_per_fold: 500000
+  zones:
+    Central_Dry_Deciduous:
+      lat_min: 18.0
+      lat_max: 26.0
+      lon_min: 74.0
+      lon_max: 86.0
+      utm_epsg: 32644
+    North_East_Moist:
+      lat_min: 22.0
+      lat_max: 28.0
+      lon_min: 89.0
+      lon_max: 97.0
+      utm_epsg: 32646
+    Western_Himalaya:
+      lat_min: 28.0
+      lat_max: 33.5
+      lon_min: 75.0
+      lon_max: 82.0
+      utm_epsg: 32644
+    Peninsular_Coast_Ghats:
+      lat_min: 8.0
+      lat_max: 16.0
+      lon_min: 74.0
+      lon_max: 80.5
+      utm_epsg: 32643
+    Indo_Gangetic_Plains:
+      lat_min: 26.0
+      lat_max: 32.0
+      lon_min: 73.0
+      lon_max: 89.0
+      utm_epsg: 32644
+    Rajasthan_Arid:
+      lat_min: 24.0
+      lat_max: 30.0
+      lon_min: 69.0
+      lon_max: 75.0
+      utm_epsg: 32643
+
+reserves:
+  # Portal reserves inside WILDFIRE_WEB (Stage 2 screening case studies)
+  kukrail:
+    name: "Kukrail Reserve Forest"
+    state: "Uttar Pradesh"
+    utm_epsg: 32644
+    reported_window_note: "2021-2025 uses May-Sep; 2026 uses May-Aug (unmatched end month)"
+  corbett:
+    name: "Corbett National Park"
+    state: "Uttarakhand"
+    utm_epsg: 32644
+    reported_window_note: "Annual median composites (2018, 2019, 2020, 2023)"
+  jyotikuchi:
+    name: "Jyotikuchi Forest Reserve"
+    state: "Assam"
+    utm_epsg: 32646
+    reported_window_note: "Annual median composites (2019, 2023)"
+  laisong:
+    name: "Laisong Reserved Forest"
+    state: "Assam"
+    utm_epsg: 32646
+    reported_window_note: "Annual median composites (2019, 2023)"
+  similipal:
+    name: "Similipal National Park"
+    state: "Odisha"
+    utm_epsg: 32645
+    reported_window_note: "Annual median composites (2019, 2023)"

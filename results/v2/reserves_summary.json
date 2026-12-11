@@ -1,0 +1,721 @@
+{
+  "kukrail": {
+    "id": "kukrail",
+    "name": "Kukrail Reserve Forest",
+    "state": "Uttar Pradesh",
+    "utm_epsg": 32644,
+    "area_ha_utm": 7011.12,
+    "bounds_lonlat": [
+      80.94,
+      26.87,
+      81.025,
+      26.945
+    ],
+    "reported_window_note": "2021-2025 uses May-Sep; 2026 uses May-Aug (unmatched end month)",
+    "rasters": [
+      {
+        "year": 2021,
+        "file": "C:\\dev\\wildfire_v2\\WILDFIRE_WEB\\data\\imagery\\kukrail\\2021\\kukrail_2021_indices.tif",
+        "size_mb": 7.48,
+        "width": 475,
+        "height": 419,
+        "bands": 5,
+        "crs": "EPSG:4326",
+        "approx_pixel_m": [
+          17.8,
+          19.9
+        ],
+        "valid_pixel_pct": 100.0,
+        "band_stats": {
+          "NDVI": {
+            "mean": 0.3069,
+            "std": 0.1855
+          },
+          "EVI": {
+            "mean": 0.2183,
+            "std": 0.122
+          },
+          "NBR": {
+            "mean": 0.148,
+            "std": 0.164
+          },
+          "NDMI": {
+            "mean": 0.0238,
+            "std": 0.1033
+          },
+          "BSI": {
+            "mean": 0.0221,
+            "std": 0.0878
+          }
+        }
+      },
+      {
+        "year": 2022,
+        "file": "C:\\dev\\wildfire_v2\\WILDFIRE_WEB\\data\\imagery\\kukrail\\2022\\kukrail_2022_indices.tif",
+        "size_mb": 7.47,
+        "width": 475,
+        "height": 419,
+        "bands": 5,
+        "crs": "EPSG:4326",
+        "approx_pixel_m": [
+          17.8,
+          19.9
+        ],
+        "valid_pixel_pct": 100.0,
+        "band_stats": {
+          "NDVI": {
+            "mean": 0.3156,
+            "std": 0.1953
+          },
+          "EVI": {
+            "mean": 0.2237,
+            "std": 0.1289
+          },
+          "NBR": {
+            "mean": 0.1492,
+            "std": 0.1613
+          },
+          "NDMI": {
+            "mean": 0.0192,
+            "std": 0.0971
+          },
+          "BSI": {
+            "mean": 0.0304,
+            "std": 0.0873
+          }
+        }
+      },
+      {
+        "year": 2023,
+        "file": "C:\\dev\\wildfire_v2\\WILDFIRE_WEB\\data\\imagery\\kukrail\\2023\\kukrail_2023_indices.tif",
+        "size_mb": 7.48,
+        "width": 475,
+        "height": 419,
+        "bands": 5,
+        "crs": "EPSG:4326",
+        "approx_pixel_m": [
+          17.8,
+          19.9
+        ],
+        "valid_pixel_pct": 100.0,
+        "band_stats": {
+          "NDVI": {
+            "mean": 0.3217,
+            "std": 0.2017
+          },
+          "EVI": {
+            "mean": 0.2282,
+            "std": 0.1304
+          },
+          "NBR": {
+            "mean": 0.1571,
+            "std": 0.1588
+          },
+          "NDMI": {
+            "mean": 0.0214,
+            "std": 0.0974
+          },
+          "BSI": {
+            "mean": 0.0245,
+            "std": 0.0864
+          }
+        }
+      },
+      {
+        "year": 2024,
+        "file": "C:\\dev\\wildfire_v2\\WILDFIRE_WEB\\data\\imagery\\kukrail\\2024\\kukrail_2024_indices.tif",
+        "size_mb": 7.48,
+        "width": 475,
+        "height": 419,
+        "bands": 5,
+        "crs": "EPSG:4326",
+        "approx_pixel_m": [
+          17.8,
+          19.9
+        ],
+        "valid_pixel_pct": 100.0,
+        "band_stats": {
+          "NDVI": {
+            "mean": 0.3216,
+            "std": 0.1927
+          },
+          "EVI": {
+            "mean": 0.2317,
+            "std": 0.1261
+          },
+          "NBR": {
+            "mean": 0.1671,
+            "std": 0.1676
+          },
+          "NDMI": {
+            "mean": 0.0275,
+            "std": 0.098
+          },
+          "BSI": {
+            "mean": 0.0153,
+            "std": 0.0847
+          }
+        }
+      },
+      {
+        "year": 2025,
+        "file": "C:\\dev\\wildfire_v2\\WILDFIRE_WEB\\data\\imagery\\kukrail\\2025\\kukrail_2025_indices.tif",
+        "size_mb": 7.48,
+        "width": 475,
+        "height": 419,
+        "bands": 5,
+        "crs": "EPSG:4326",
+        "approx_pixel_m": [
+          17.8,
+          19.9
+        ],
+        "valid_pixel_pct": 100.0,
+        "band_stats": {
+          "NDVI": {
+            "mean": 0.3369,
+            "std": 0.2044
+          },
+          "EVI": {
+            "mean": 0.2314,
+            "std": 0.1263
+          },
+          "NBR": {
+            "mean": 0.1648,
+            "std": 0.1712
+          },
+          "NDMI": {
+            "mean": 0.029,
+            "std": 0.1074
+          },
+          "BSI": {
+            "mean": 0.0162,
+            "std": 0.0939
+          }
+        }
+      },
+      {
+        "year": 2026,
+        "file": "C:\\dev\\wildfire_v2\\WILDFIRE_WEB\\data\\imagery\\kukrail\\2026\\kukrail_2026_indices.tif",
+        "size_mb": 4.99,
+        "width": 475,
+        "height": 419,
+        "bands": 5,
+        "crs": "EPSG:4326",
+        "approx_pixel_m": [
+          17.8,
+          19.9
+        ],
+        "valid_pixel_pct": 100.0,
+        "band_stats": {
+          "NDVI": {
+            "mean": 0.3035,
+            "std": 0.1994
+          },
+          "EVI": {
+            "mean": 0.2129,
+            "std": 0.1234
+          },
+          "NBR": {
+            "mean": 0.1226,
+            "std": 0.1438
+          },
+          "NDMI": {
+            "mean": -0.0056,
+            "std": 0.0831
+          },
+          "BSI": {
+            "mean": 0.0469,
+            "std": 0.0739
+          }
+        }
+      }
+    ],
+    "worldcover_samples": {
+      "file": "C:\\dev\\wildfire_v2\\WILDFIRE_WEB\\data\\imagery\\kukrail_wc_samples.npz",
+      "total_samples": 2000,
+      "n_features": 5,
+      "class_counts": {
+        "Forest": 453,
+        "Agriculture": 117,
+        "Settlement/construction": 1207,
+        "Bare soil": 32,
+        "Other vegetation": 191
+      }
+    }
+  },
+  "corbett": {
+    "id": "corbett",
+    "name": "Corbett National Park",
+    "state": "Uttarakhand",
+    "utm_epsg": 32644,
+    "area_ha_utm": 64811.48,
+    "bounds_lonlat": [
+      78.67084,
+      29.42898,
+      79.08788,
+      29.68828
+    ],
+    "reported_window_note": "Annual median composites (2018, 2019, 2020, 2023)",
+    "rasters": [
+      {
+        "year": 2018,
+        "file": "C:\\dev\\wildfire_v2\\WILDFIRE_WEB\\data\\imagery\\corbett\\2018\\corbett_2018_indices.tif",
+        "size_mb": 80.32,
+        "width": 2323,
+        "height": 1445,
+        "bands": 5,
+        "crs": "EPSG:4326",
+        "approx_pixel_m": [
+          17.4,
+          19.9
+        ],
+        "valid_pixel_pct": 100.0,
+        "band_stats": {
+          "NDVI": {
+            "mean": 0.6573,
+            "std": 0.2517
+          },
+          "EVI": {
+            "mean": 0.3737,
+            "std": 0.13
+          },
+          "NBR": {
+            "mean": 0.4656,
+            "std": 0.168
+          },
+          "NDMI": {
+            "mean": 0.1892,
+            "std": 0.1234
+          },
+          "BSI": {
+            "mean": -0.1438,
+            "std": 0.1202
+          }
+        }
+      },
+      {
+        "year": 2019,
+        "file": "C:\\dev\\wildfire_v2\\WILDFIRE_WEB\\data\\imagery\\corbett\\2019\\corbett_2019_indices.tif",
+        "size_mb": 120.44,
+        "width": 2323,
+        "height": 1445,
+        "bands": 5,
+        "crs": "EPSG:4326",
+        "approx_pixel_m": [
+          17.4,
+          19.9
+        ],
+        "valid_pixel_pct": 100.0,
+        "band_stats": {
+          "NDVI": {
+            "mean": 0.6089,
+            "std": 0.2126
+          },
+          "EVI": {
+            "mean": 0.3696,
+            "std": 0.1183
+          },
+          "NBR": {
+            "mean": 0.4151,
+            "std": 0.1494
+          },
+          "NDMI": {
+            "mean": 0.1577,
+            "std": 0.1043
+          },
+          "BSI": {
+            "mean": -0.1085,
+            "std": 0.0994
+          }
+        }
+      },
+      {
+        "year": 2020,
+        "file": "C:\\dev\\wildfire_v2\\WILDFIRE_WEB\\data\\imagery\\corbett\\2020\\corbett_2020_indices.tif",
+        "size_mb": 80.03,
+        "width": 2323,
+        "height": 1445,
+        "bands": 5,
+        "crs": "EPSG:4326",
+        "approx_pixel_m": [
+          17.4,
+          19.9
+        ],
+        "valid_pixel_pct": 100.0,
+        "band_stats": {
+          "NDVI": {
+            "mean": 0.6714,
+            "std": 0.2377
+          },
+          "EVI": {
+            "mean": 0.3936,
+            "std": 0.1308
+          },
+          "NBR": {
+            "mean": 0.5062,
+            "std": 0.1575
+          },
+          "NDMI": {
+            "mean": 0.2308,
+            "std": 0.1157
+          },
+          "BSI": {
+            "mean": -0.1863,
+            "std": 0.1149
+          }
+        }
+      },
+      {
+        "year": 2023,
+        "file": "C:\\dev\\wildfire_v2\\WILDFIRE_WEB\\data\\imagery\\corbett\\2023\\corbett_2023_indices.tif",
+        "size_mb": 119.85,
+        "width": 2323,
+        "height": 1445,
+        "bands": 5,
+        "crs": "EPSG:4326",
+        "approx_pixel_m": [
+          17.4,
+          19.9
+        ],
+        "valid_pixel_pct": 100.0,
+        "band_stats": {
+          "NDVI": {
+            "mean": 0.6565,
+            "std": 0.2528
+          },
+          "EVI": {
+            "mean": 0.3802,
+            "std": 0.1293
+          },
+          "NBR": {
+            "mean": 0.4699,
+            "std": 0.1586
+          },
+          "NDMI": {
+            "mean": 0.1996,
+            "std": 0.1153
+          },
+          "BSI": {
+            "mean": -0.1548,
+            "std": 0.1127
+          }
+        }
+      }
+    ],
+    "worldcover_samples": {
+      "file": "C:\\dev\\wildfire_v2\\WILDFIRE_WEB\\data\\imagery\\corbett_wc_samples.npz",
+      "total_samples": 3000,
+      "n_features": 5,
+      "class_counts": {
+        "Forest": 2668,
+        "Agriculture": 44,
+        "Bare soil": 9,
+        "Water": 218,
+        "Other vegetation": 61
+      }
+    }
+  },
+  "jyotikuchi": {
+    "id": "jyotikuchi",
+    "name": "Jyotikuchi Forest Reserve",
+    "state": "Assam",
+    "utm_epsg": 32646,
+    "area_ha_utm": 66416.58,
+    "bounds_lonlat": [
+      91.5,
+      26.1,
+      91.8,
+      26.3
+    ],
+    "reported_window_note": "Annual median composites (2019, 2023)",
+    "rasters": [
+      {
+        "year": 2019,
+        "file": "C:\\dev\\wildfire_v2\\WILDFIRE_WEB\\data\\imagery\\jyotikuchi\\2019\\jyotikuchi_2019_indices.tif",
+        "size_mb": 69.18,
+        "width": 1671,
+        "height": 1115,
+        "bands": 5,
+        "crs": "EPSG:4326",
+        "approx_pixel_m": [
+          17.9,
+          19.9
+        ],
+        "valid_pixel_pct": 100.0,
+        "band_stats": {
+          "NDVI": {
+            "mean": 0.3718,
+            "std": 0.2346
+          },
+          "EVI": {
+            "mean": 0.2375,
+            "std": 0.1433
+          },
+          "NBR": {
+            "mean": 0.2764,
+            "std": 0.1995
+          },
+          "NDMI": {
+            "mean": 0.0943,
+            "std": 0.1676
+          },
+          "BSI": {
+            "mean": -0.0268,
+            "std": 0.0917
+          }
+        }
+      },
+      {
+        "year": 2023,
+        "file": "C:\\dev\\wildfire_v2\\WILDFIRE_WEB\\data\\imagery\\jyotikuchi\\2023\\jyotikuchi_2023_indices.tif",
+        "size_mb": 69.2,
+        "width": 1671,
+        "height": 1115,
+        "bands": 5,
+        "crs": "EPSG:4326",
+        "approx_pixel_m": [
+          17.9,
+          19.9
+        ],
+        "valid_pixel_pct": 100.0,
+        "band_stats": {
+          "NDVI": {
+            "mean": 0.3731,
+            "std": 0.2322
+          },
+          "EVI": {
+            "mean": 0.2498,
+            "std": 0.1522
+          },
+          "NBR": {
+            "mean": 0.252,
+            "std": 0.1972
+          },
+          "NDMI": {
+            "mean": 0.0776,
+            "std": 0.1476
+          },
+          "BSI": {
+            "mean": -0.0249,
+            "std": 0.0934
+          }
+        }
+      }
+    ],
+    "worldcover_samples": {
+      "file": "C:\\dev\\wildfire_v2\\WILDFIRE_WEB\\data\\imagery\\jyotikuchi_wc_samples.npz",
+      "total_samples": 3000,
+      "n_features": 5,
+      "class_counts": {
+        "Forest": 1023,
+        "Agriculture": 977,
+        "Settlement/construction": 421,
+        "Bare soil": 35,
+        "Water": 381,
+        "Other vegetation": 163
+      }
+    }
+  },
+  "laisong": {
+    "id": "laisong",
+    "name": "Laisong Reserved Forest",
+    "state": "Assam",
+    "utm_epsg": 32646,
+    "area_ha_utm": 44387.12,
+    "bounds_lonlat": [
+      92.85,
+      25.75,
+      93.05,
+      25.95
+    ],
+    "reported_window_note": "Annual median composites (2019, 2023)",
+    "rasters": [
+      {
+        "year": 2019,
+        "file": "C:\\dev\\wildfire_v2\\WILDFIRE_WEB\\data\\imagery\\laisong\\2019\\laisong_2019_indices.tif",
+        "size_mb": 46.03,
+        "width": 1114,
+        "height": 1115,
+        "bands": 5,
+        "crs": "EPSG:4326",
+        "approx_pixel_m": [
+          18.0,
+          19.9
+        ],
+        "valid_pixel_pct": 100.0,
+        "band_stats": {
+          "NDVI": {
+            "mean": 0.5009,
+            "std": 0.1783
+          },
+          "EVI": {
+            "mean": 0.3391,
+            "std": 0.1213
+          },
+          "NBR": {
+            "mean": 0.2875,
+            "std": 0.1585
+          },
+          "NDMI": {
+            "mean": 0.053,
+            "std": 0.1085
+          },
+          "BSI": {
+            "mean": -0.0146,
+            "std": 0.1025
+          }
+        }
+      },
+      {
+        "year": 2023,
+        "file": "C:\\dev\\wildfire_v2\\WILDFIRE_WEB\\data\\imagery\\laisong\\2023\\laisong_2023_indices.tif",
+        "size_mb": 46.11,
+        "width": 1114,
+        "height": 1115,
+        "bands": 5,
+        "crs": "EPSG:4326",
+        "approx_pixel_m": [
+          18.0,
+          19.9
+        ],
+        "valid_pixel_pct": 100.0,
+        "band_stats": {
+          "NDVI": {
+            "mean": 0.4395,
+            "std": 0.1639
+          },
+          "EVI": {
+            "mean": 0.2903,
+            "std": 0.104
+          },
+          "NBR": {
+            "mean": 0.2118,
+            "std": 0.1769
+          },
+          "NDMI": {
+            "mean": 0.0043,
+            "std": 0.12
+          },
+          "BSI": {
+            "mean": 0.0322,
+            "std": 0.1101
+          }
+        }
+      }
+    ],
+    "worldcover_samples": {
+      "file": "C:\\dev\\wildfire_v2\\WILDFIRE_WEB\\data\\imagery\\laisong_wc_samples.npz",
+      "total_samples": 3000,
+      "n_features": 5,
+      "class_counts": {
+        "Forest": 1235,
+        "Agriculture": 1552,
+        "Settlement/construction": 62,
+        "Bare soil": 18,
+        "Water": 41,
+        "Other vegetation": 92
+      }
+    }
+  },
+  "similipal": {
+    "id": "similipal",
+    "name": "Similipal National Park",
+    "state": "Odisha",
+    "utm_epsg": 32645,
+    "area_ha_utm": 1006958.42,
+    "bounds_lonlat": [
+      85.7,
+      21.4,
+      86.8,
+      22.2
+    ],
+    "reported_window_note": "Annual median composites (2019, 2023)",
+    "rasters": [
+      {
+        "year": 2019,
+        "file": "C:\\dev\\wildfire_v2\\WILDFIRE_WEB\\data\\imagery\\similipal\\2019\\similipal_2019_indices.tif",
+        "size_mb": 699.03,
+        "width": 6123,
+        "height": 4459,
+        "bands": 5,
+        "crs": "EPSG:4326",
+        "approx_pixel_m": [
+          18.6,
+          19.9
+        ],
+        "valid_pixel_pct": 100.0,
+        "band_stats": {
+          "NDVI": {
+            "mean": 0.5194,
+            "std": 0.1719
+          },
+          "EVI": {
+            "mean": 0.3238,
+            "std": 0.1022
+          },
+          "NBR": {
+            "mean": 0.2854,
+            "std": 0.2011
+          },
+          "NDMI": {
+            "mean": 0.057,
+            "std": 0.1418
+          },
+          "BSI": {
+            "mean": -0.011,
+            "std": 0.1369
+          }
+        }
+      },
+      {
+        "year": 2023,
+        "file": "C:\\dev\\wildfire_v2\\WILDFIRE_WEB\\data\\imagery\\similipal\\2023\\similipal_2023_indices.tif",
+        "size_mb": 701.4,
+        "width": 6123,
+        "height": 4459,
+        "bands": 5,
+        "crs": "EPSG:4326",
+        "approx_pixel_m": [
+          18.6,
+          19.9
+        ],
+        "valid_pixel_pct": 100.0,
+        "band_stats": {
+          "NDVI": {
+            "mean": 0.4767,
+            "std": 0.1802
+          },
+          "EVI": {
+            "mean": 0.2995,
+            "std": 0.1107
+          },
+          "NBR": {
+            "mean": 0.233,
+            "std": 0.2092
+          },
+          "NDMI": {
+            "mean": 0.0219,
+            "std": 0.1512
+          },
+          "BSI": {
+            "mean": 0.0226,
+            "std": 0.1447
+          }
+        }
+      }
+    ],
+    "worldcover_samples": {
+      "file": "C:\\dev\\wildfire_v2\\WILDFIRE_WEB\\data\\imagery\\similipal_wc_samples.npz",
+      "total_samples": 3000,
+      "n_features": 5,
+      "class_counts": {
+        "Forest": 1643,
+        "Agriculture": 1031,
+        "Settlement/construction": 11,
+        "Bare soil": 8,
+        "Water": 19,
+        "Other vegetation": 288
+      }
+    }
+  }
+}

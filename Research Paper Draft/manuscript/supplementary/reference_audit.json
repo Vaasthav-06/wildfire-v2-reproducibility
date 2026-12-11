@@ -1,0 +1,279 @@
+{
+  "records": [
+    {
+      "key": "r1",
+      "cited_title": "India State of Forest Report 2021,",
+      "doi": null,
+      "status": "source_link_checked",
+      "source_url": "https://fsi.nic.in/forest-report-2021"
+    },
+    {
+      "key": "r2",
+      "cited_title": "VIIRS 375 m Active Fire and Thermal Anomalies Data (Suomi-NPP Collection 2, VNP14IMGTDL / Archive SV-C2),",
+      "doi": null,
+      "status": "source_link_checked",
+      "source_url": "https://firms.modaps.eosdis.nasa.gov/"
+    },
+    {
+      "key": "r3",
+      "cited_title": "Trustworthy Data-Driven Wildfire Risk Prediction and Understanding in Western Canada,",
+      "doi": null,
+      "status": "source_link_checked",
+      "source_url": "https://arxiv.org/abs/2601.01677"
+    },
+    {
+      "key": "r4",
+      "cited_title": "Next-Day Forest Fire Risk Prediction Using Machine Learning and Multimodal Satellite Data,",
+      "doi": "10.3390/engproc2026124120",
+      "status": "verified",
+      "crossref_title": "Next-Day Forest Fire Risk Prediction Using Machine Learning and Multimodal Satellite Data",
+      "title_similarity": 0.994,
+      "published": [
+        [
+          2026,
+          6,
+          17
+        ]
+      ]
+    },
+    {
+      "key": "r5",
+      "cited_title": "Development and Structure of the Canadian Forest Fire Weather Index System,",
+      "doi": null,
+      "status": "source_link_checked",
+      "source_url": "https://www.frames.gov/catalog/6293"
+    },
+    {
+      "key": "r6",
+      "cited_title": "Overview of the Radiometric and Biophysical Performance of the MODIS Vegetation Indices,",
+      "doi": "10.1016/S0034-4257(02)00096-2",
+      "status": "verified",
+      "crossref_title": "Overview of the radiometric and biophysical performance of the MODIS vegetation indices",
+      "title_similarity": 0.994,
+      "published": [
+        [
+          2002,
+          11
+        ]
+      ]
+    },
+    {
+      "key": "r7",
+      "cited_title": "MODIS/Terra Vegetation Indices Monthly L3 Global 1km SIN Grid V061 [Data set],",
+      "doi": "10.5067/MODIS/MOD13A3.061",
+      "status": "verified_datacite",
+      "datacite_title": "MODIS/Terra Vegetation Indices Monthly L3 Global 1km SIN Grid V061",
+      "title_similarity": 0.917
+    },
+    {
+      "key": "r8",
+      "cited_title": "NASA Shuttle Radar Topography Mission Global 1 Arc Second V003,",
+      "doi": "10.5067/MEASURES/SRTM/SRTMGL1.003",
+      "status": "verified_datacite",
+      "datacite_title": "NASA Shuttle Radar Topography Mission Global 1 arc second",
+      "title_similarity": 0.95
+    },
+    {
+      "key": "r9",
+      "cited_title": "ESA WorldCover 10 m 2021 v200,",
+      "doi": "10.5281/zenodo.7254221",
+      "status": "verified_datacite",
+      "datacite_title": "ESA WorldCover 10 m 2021 v200",
+      "title_similarity": 0.983
+    },
+    {
+      "key": "r10",
+      "cited_title": "XGBoost: A Scalable Tree Boosting System,",
+      "doi": "10.1145/2939672.2939785",
+      "status": "verified",
+      "crossref_title": "XGBoost",
+      "title_similarity": 0.292,
+      "published": [
+        [
+          2016,
+          8,
+          13
+        ]
+      ]
+    },
+    {
+      "key": "r11",
+      "cited_title": "LightGBM: A Highly Efficient Gradient Boosting Decision Tree,",
+      "doi": null,
+      "status": "source_link_checked",
+      "source_url": "https://papers.neurips.cc/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html"
+    },
+    {
+      "key": "r12",
+      "cited_title": "CatBoost: Unbiased Boosting with Categorical Features,",
+      "doi": null,
+      "status": "source_link_checked",
+      "source_url": "https://proceedings.neurips.cc/paper/2018/hash/14491b756b3a51daac41c24863285549-Abstract.html"
+    },
+    {
+      "key": "r13",
+      "cited_title": "Random Forests,",
+      "doi": "10.1023/A:1010933404324",
+      "status": "verified",
+      "crossref_title": "Random Forests",
+      "title_similarity": 0.966,
+      "published": [
+        [
+          2001,
+          10
+        ]
+      ]
+    },
+    {
+      "key": "r14",
+      "cited_title": "Transforming Classifier Scores into Accurate Multiclass Probability Estimates,",
+      "doi": "10.1145/775047.775151",
+      "status": "verified",
+      "crossref_title": "Transforming classifier scores into accurate multiclass probability estimates",
+      "title_similarity": 0.994,
+      "published": [
+        [
+          2002,
+          7,
+          23
+        ]
+      ]
+    },
+    {
+      "key": "r15",
+      "cited_title": "A Unified Approach to Interpreting Model Predictions,",
+      "doi": null,
+      "status": "source_link_checked",
+      "source_url": "https://proceedings.neurips.cc/paper_files/paper/2017/hash/8a20a8621978632d76c43dfd28b67767-Abstract.html"
+    },
+    {
+      "key": "r16",
+      "cited_title": "Landscape Assessment: Ground Measure of Severity, the Composite Burn Index; and Remote Sensing of Severity, the Normalized Burn Ratio,",
+      "doi": null,
+      "status": "source_link_checked",
+      "source_url": "https://pubs.usgs.gov/publication/2002085"
+    },
+    {
+      "key": "r17",
+      "cited_title": "The ERA5 Global Reanalysis,",
+      "doi": "10.1002/qj.3803",
+      "status": "verified",
+      "crossref_title": "The ERA5 global reanalysis",
+      "title_similarity": 0.981,
+      "published": [
+        [
+          2020,
+          6,
+          15
+        ]
+      ]
+    },
+    {
+      "key": "r18",
+      "cited_title": "\\\"Uber einige meteorologische Begriffe,",
+      "doi": null,
+      "status": "source_link_checked",
+      "source_url": "https://gdz.sub.uni-goettingen.de/download/pdf/PPN101433392X_0006/LOG_0063.pdf"
+    },
+    {
+      "key": "r19",
+      "cited_title": "Stacked Generalization,",
+      "doi": "10.1016/S0893-6080(05)80023-1",
+      "status": "verified",
+      "crossref_title": "Stacked generalization",
+      "title_similarity": 0.978,
+      "published": [
+        [
+          1992,
+          1
+        ]
+      ]
+    },
+    {
+      "key": "r20",
+      "cited_title": "Sentinel-2: ESA's Optical High-Resolution Mission for GMES Operational Services,",
+      "doi": "10.1016/j.rse.2011.11.026",
+      "status": "verified",
+      "crossref_title": "Sentinel-2: ESA's Optical High-Resolution Mission for GMES Operational Services",
+      "title_similarity": 0.994,
+      "published": [
+        [
+          2012,
+          5
+        ]
+      ]
+    },
+    {
+      "key": "r21",
+      "cited_title": "Dynamic World, Near Real-Time Global 10 m Land Use Land Cover Mapping,",
+      "doi": "10.1038/s41597-022-01307-4",
+      "status": "verified",
+      "crossref_title": "Dynamic World, Near real-time global 10\u2009m land use land cover mapping",
+      "title_similarity": 0.978,
+      "published": [
+        [
+          2022,
+          6,
+          9
+        ]
+      ]
+    },
+    {
+      "key": "r22",
+      "cited_title": "Use of Normalized Difference Built-up Index in Automatically Mapping Urban Areas from TM Imagery,",
+      "doi": "10.1080/01431160304987",
+      "status": "verified",
+      "crossref_title": "Use of normalized difference built-up index in automatically mapping urban areas from TM imagery",
+      "title_similarity": 0.995,
+      "published": [
+        [
+          2003,
+          1
+        ]
+      ]
+    },
+    {
+      "key": "r23",
+      "cited_title": "Good Practices for Estimating Area and Assessing Accuracy of Land Change,",
+      "doi": "10.1016/j.rse.2014.02.015",
+      "status": "verified",
+      "crossref_title": "Good practices for estimating area and assessing accuracy of land change",
+      "title_similarity": 0.993,
+      "published": [
+        [
+          2014,
+          5
+        ]
+      ]
+    },
+    {
+      "key": "r24",
+      "cited_title": "Cross-Validation Strategies for Data with Temporal, Spatial, Hierarchical, or Phylogenetic Structure,",
+      "doi": "10.1111/ecog.02881",
+      "status": "verified",
+      "crossref_title": "Cross\u2010validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure",
+      "title_similarity": 0.985,
+      "published": [
+        [
+          2017,
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "key": "r25",
+      "cited_title": "A Review of Machine Learning Applications in Wildfire Science and Management,",
+      "doi": "10.1139/er-2020-0019",
+      "status": "verified",
+      "crossref_title": "A review of machine learning applications in wildfire science and management",
+      "title_similarity": 0.993,
+      "published": [
+        [
+          2020,
+          12
+        ]
+      ]
+    }
+  ]
+}

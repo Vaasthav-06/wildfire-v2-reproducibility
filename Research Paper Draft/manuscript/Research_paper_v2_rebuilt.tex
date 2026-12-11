@@ -1,0 +1,107 @@
+% Editable reconstruction of Research_paper_v2(4).pdf from frozen V2 records.
+% Compile from this directory with: latexmk -pdf -interaction=nonstopmode Research_paper_v2_rebuilt.tex
+\documentclass[journal]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx,booktabs,array,amsmath,amssymb,url,hyperref,microtype}
+\hypersetup{hidelinks}
+\graphicspath{{./audit_outputs/}{../../results/v2/figures/}}
+\newcommand{\NA}{\textemdash}
+\begin{document}
+\title{Retrospective Classification of Satellite-Detected Fire Activity Across India: An Evidence-Checked Reanalysis of Date-Conditional Sampling and Spatial Transfer}
+\author{}
+\maketitle
+\begin{abstract}
+We reconstruct a legacy satellite-detected fire activity benchmark from its saved code, dataset, models, and predictions. The dataset contains 1,870,690 grid-cell-day records from February 2018 to December 2025, equally divided between positive detections and sampled controls. On the 510,308-row 2024--2025 holdout, the nine-feature Forward Stack achieves calibrated ROC-AUC 0.9132, average precision 0.8920, and F1 0.8465. A new 2,000-replicate monthly block bootstrap yields a 95\% ROC-AUC interval of 0.9022--0.9220. An audit identifies an important boundary limitation: the legacy negative sampler used a geographic box with ocean exclusions, and 602,783 controls lie outside a buffered mainland India polygon. Consequently, the reported performance describes this historical sampling frame and is not an India-only estimate. Feature ablations use an XGBoost reference AUC of 0.9111, not the selected Forward Stack. A Kukrail optical case is retained only as supplementary exploratory screening because scene-level masks, a recovered screening area of interest, and matched May--August composites are unavailable. These corrections clarify the experiment and define the records needed for independent reproduction.
+\end{abstract}
+\begin{IEEEkeywords}
+VIIRS, fire activity, date-conditional sampling, calibration, spatial validation, reproducibility, Kukrail.
+\end{IEEEkeywords}
+
+\section{Introduction}
+Satellite thermal detections provide a broad record of fire activity, but a detection is not a field-confirmed forest ignition and a non-detection is not proof that no fire occurred~\cite{r2}. This paper reports a retrospective classification experiment using lagged weather, vegetation, and terrain variables. The evaluation is conditional on how controls were sampled. We reconstruct the experiment from saved artifacts, state what they support, and explicitly separate the nationwide fire benchmark from local optical disturbance screening.
+
+\section{Data and Reproducibility Audit}
+\subsection{Observations and Boundary}
+The three local Suomi-NPP VIIRS Collection 2 archives cover February 2018 through December 2025. Detections are mapped to a canonical $0.25^\circ$ ERA5 grid. After confidence and fire radiative power (FRP $\geq1$ MW) filters, cell-day deduplication, and feature eligibility, 935,345 positive cell-days remain. One eligible non-detection control per positive is sampled on the same date, excluding the $3\times3$ cell neighbourhood of any raw detection. The final dataset therefore contains 1,870,690 observations. The feature vector uses prior-day ERA5 weather~\cite{r17}, prior-month MODIS EVI~\cite{r7}, SRTM elevation~\cite{r8}, and calendar harmonics. The principal model uses nine features without raw coordinates or 2021 land cover.
+
+The original code applies a latitude--longitude rectangle (8.0--37.6$^\circ$N, 68.1--97.4$^\circ$E) with three ocean cutouts. This is not a polygonal India boundary. A prior spatial audit found 602,783 of the 935,345 sampled controls outside a mainland India polygon buffered by $0.25^\circ$ and another 5,476 water controls. The box-domain benchmark must not be presented as an India-only sampling frame. The polygon available in the repository is itself an approximate mainland representation and does not establish an official national boundary. A separate V5 study already re-sampled a 4,694-cell mainland non-water domain and retrained a 36-feature XGBoost model; because its features, class ratio, and cohort differ, its metrics are not paired replacements for this V2 experiment. An exact V2-method India-only replication still requires fresh 1:1 controls and full model retraining; applying a boundary only to test scores would not repair the fitted model.
+
+There are 2,852 represented dates among the 2,891 calendar dates in the analysis window. A date-by-date supplementary ledger explains the 39 absent dates: 34 are listed as missing standard Suomi-NPP VIIRS days by NASA FIRMS, three more (26 July 2023, 24 July 2024, and 7 July 2025) fall within documented NASA MODAPS outages or data gaps, and the remaining two (26 July 2019 and 5 July 2020) have one and three archived detections respectively, all below the 1 MW FRP cutoff. The outage records establish missing satellite data, but do not quantify India-specific coverage for adjacent dates. The complete ledger gives evidence links for each date.
+
+\subsection{Record Availability}
+The local archive contains the V2 dataset, code, configuration, chronological split manifest, trained Forward Stack and XGBoost files, test predictions, and evaluation tables. It also contains random-uniform control records. We export a row-level split file containing the dataset row index, cell, date, label, pair ID, and assigned partition. Separate row-level V2 predictions for ablation and leave-one-zone-out (LOZO) fits, full daily eligible candidate pools, and complete calibration-run manifests were not exported. The curated public repository and release links are provided in Section~VI; their SHA-256 manifest identifies the released files. The separate V5 release contains row-level predictions for its own experiments.
+
+\section{Model and Evaluation Protocol}
+\subsection{Chronological Partitions}
+\begin{table}[!t]\centering\caption{Recorded V2 chronological partitions. Each contains equal positive and control counts.}\label{tab:splits}\small
+\begin{tabular}{lrr}\toprule
+Stage & Dates & Rows\\\midrule
+Train & 2018-02--2022-12 & 1,111,276\\
+Validation & 2023-01--2023-09 & 193,792\\
+Calibration & 2023-10--2023-12 & 55,314\\
+Test & 2024-01--2025-12 & 510,308\\\bottomrule
+\end{tabular}\end{table}
+Five base learners and an expanding-window Forward Stack were fitted on Train. Four chronological out-of-fold blocks within Train are recorded separately. Validation ROC-AUC selected the principal model. Isotonic calibration and thresholds were fitted on the separate October--December 2023 calibration partition. The selected balanced threshold is 0.44186 and the high-precision threshold is 0.72318. Test labels were not used for these main-model fits. This is an offline retrospective protocol; input products and calibration timing do not simulate operational forecast availability.
+
+\subsection{Distinct Side Experiments}
+The date-conditional negative sampling (DCNS) versus random-uniform (RU) comparison fitted two XGBoost models on all 2018--2023 observations, including dates assigned to Validation and Calibration in the main experiment. Its 2024--2025 test threshold is 0.5 for both models. The matched-budget LOZO fits likewise use 2018--2023 training rows, a 500,000-row cap, a $0.5^\circ$ bounding-box buffer, and threshold 0.5. Neither side experiment follows the main four-part fit/calibration schedule. The test years remain later than all side-experiment fitting rows. Raw side-experiment prediction and calibrator files were not retained, so those published aggregate metrics cannot be independently recalculated row by row.
+
+\section{Results}
+\subsection{Main Holdout and Calibration}
+\begin{table*}[!t]\centering\caption{Six nine-feature models on the same balanced 2024--2025 test set. Metrics use each model's recorded calibrated threshold; AUC and average precision (AP) use calibrated scores. The Forward Stack has the best F1, while Logistic Regression has the highest recall.}\label{tab:models}\small
+\begin{tabular}{lrrrrrrr}\toprule
+Model & Threshold & AUC & AP & Precision & Recall & F1 & FPR\\\midrule
+Logistic Regression & .40816 & .81072 & .73780 & .68561 & \textbf{.95126} & .79688 & .43620\\
+Random Forest & .43543 & .91151 & .89004 & .78279 & .91732 & .84473 & .25454\\
+XGBoost & .42194 & .91091 & .88839 & .78118 & .91950 & .84471 & .25757\\
+LightGBM & .44000 & .91043 & .88623 & .78347 & .91388 & .84366 & .25258\\
+CatBoost & .42407 & .90517 & .88172 & .76650 & .92979 & .84028 & .28324\\
+Forward Stack & .44186 & \textbf{.91324} & \textbf{.89200} & \textbf{.78549} & .91772 & \textbf{.84647} & \textbf{.25061}\\\bottomrule
+\end{tabular}\end{table*}
+The saved Forward Stack test file has 255,154 detections and 255,154 controls. Raw-score AUC is 0.913313; isotonic-score AUC is 0.913237. The small decrease is consistent with score ties introduced by isotonic regression. At the frozen threshold, the confusion matrix is TP 234,159, FP 63,945, FN 20,995, and TN 191,209. Precision is 78.55\%, recall 91.77\%, and false-positive rate (FPR) 25.06\%. The calibration bins are exported as ten uniform score intervals with sample counts and positive counts. Their calibrated expected calibration error is 0.0112 on this artificially 1:1 test distribution; it is not an operational probability guarantee.
+
+We resampled the 24 test months with replacement 2,000 times (seed 42), retaining all rows in each selected month and leaving predictions fixed. The 2.5th and 97.5th percentiles of calibrated AUC are 0.90224 and 0.92202. This is a monthly block interval conditional on the saved dataset and model. It does not account for satellite detection gaps, polygon uncertainty, or control-domain bias.
+
+\subsection{Feature-Group Ablation}
+\begin{table}[!t]\centering\caption{Corrected Table V. All AUC differences are relative to the nine-feature XGBoost AUC 0.91107, not Forward Stack AUC 0.91324. Perturbation and retraining are distinct experiments.}\label{tab:ablation}\footnotesize
+\begin{tabular}{lrrrr}\toprule
+Group & Pert. AUC & $\Delta$ & Retrain AUC & $\Delta$\\\midrule
+Meteorology & .77645 & -.13462 & .87304 & -.03803\\
+Topography & .84729 & -.06378 & .88653 & -.02454\\
+Calendar & .88226 & -.02881 & .89702 & -.01405\\
+Vegetation EVI & .88593 & -.02514 & .89818 & -.01289\\\bottomrule
+\end{tabular}\end{table}
+\begin{figure}[!t]\centering\includegraphics[width=\columnwidth]{corrected_figure8.pdf}
+\caption{Corrected Figure 8: change in test AUC relative to the nine-feature XGBoost reference (0.91107). The selected Forward Stack is a separate model.}\label{fig:ablation}\end{figure}
+Meteorology and topography cause the largest drops under both procedures. The coupled perturbation replaces correlated inputs with training means, while retrained removal refits the model without those features; these values should not be interpreted as causal effects.
+
+\subsection{Sampling and Spatial Transfer}
+In the saved DCNS/RU comparison, DCNS XGBoost AUC is 0.9119 versus RU 0.8951, with precision 79.31\% versus 76.91\% and FPR 23.49\% versus 26.90\% at threshold 0.5. The reported monsoon recall gap is large within this legacy box-domain design. It should be retested after polygon-based resampling. The six LOZO AUCs range from 0.5333 in North East Moist to 0.8551 in Western Himalaya, showing weak transfer in some regions. These side fits have no separate saved calibration records and must not be described as following the principal isotonic protocol.
+
+\subsection{Kukrail Stage 1 Context}
+For the 115 saved 2024--2025 Kukrail-overlapping Stage 1 rows (78 positive, 37 control), the recorded confusion matrix at threshold 0.44186 is TP 72, FP 30, FN 6, TN 7. Precision is 70.59\%, recall 92.31\%, and FPR 81.08\%; ROC-AUC is 0.8103. The high recall alone would hide the substantial false-alert burden. This local result is based on only 37 controls and does not validate the optical screening case.
+
+\section{Supplementary Exploratory Optical Case}
+The Kukrail optical workflow uses Sentinel-2 and Dynamic World indicators~\cite{r20,r21} to rank candidate disturbance locations. Existing annual index rasters, grid polygons, and candidate patches are retained, but the local archive does not include the original screening area of interest, per-scene cloud/quality masks, or May--August-only annual composites for 2021--2025. Existing 2021--2025 composites cover May--September while the 2026 composite covers May--August. A common-season six-year comparison and a complete area recalculation therefore cannot be made from the retained aggregates.
+
+Recalculation from the retained rasters and shapefiles confirms 5,969 observed pixels (59.69 ha), 1,526 pixels with NDVI change below $-0.10$ (15.26 ha), 722 dated candidate pixels (7.22 ha), 43 affected grid cells with 4.0506 ha flagged before patch pruning, 15 retained patches (1.3835 ha), and ten highest-priority grids (1.9155 ha). The supplementary package exports the derived observed-footprint and NDVI-decline masks, dated-candidate mask, monitoring-grid polygons, and retained-patch polygons. These are distinct processing outputs, not one cumulative disturbed area. The 78 monitoring grids do not exhaust the broader reported 7,011.12 ha regional context. Spatial checking found only 63 grid centres inside that regional geometry. These values are provisional local screening summaries, not reserve-wide loss estimates or confirmed encroachment. No precision, recall, or legal-status accuracy is available for Stage 2.
+
+\begin{figure}[!t]\centering
+\includegraphics[width=.48\columnwidth]{fig_kukrail_trend_ndvi.png}\hfill
+\includegraphics[width=.48\columnwidth]{fig_kukrail_trend_built.png}\\[3pt]
+\includegraphics[width=.80\columnwidth]{corrected_figure12c.pdf}
+\caption{Supplementary optical diagnostics. Top: retained local NDVI and built-surface probability trends, based on unequal seasonal windows. Bottom (corrected Fig.~12c): Top-10 local grids ranked by candidate disturbed area in hectares, not verified encroachment.}\label{fig:kukrail}\end{figure}
+
+\section{Data Availability and Limitations}
+The V2 code, configuration, dataset, model files, saved predictions, evaluation tables, sampling records, and local optical assets are released at \url{https://github.com/Vaasthav-06/wildfire-v2-reproducibility}; large datasets, models, and V5 row-level experiment predictions are release assets at \url{https://github.com/Vaasthav-06/wildfire-v2-reproducibility/releases/tag/v1.0.0}. The repository includes a machine-readable audit, SHA-256 asset manifest, date ledger, and reproduction scripts. Raw FIRMS, ERA5, MODIS, and WorldCover archives are obtained from their providers rather than redistributed~\cite{r2,r7,r9,r17}. Key limitations are the incorrect legacy geographic control domain, 39 dates without retained positives, sampled 50\% prevalence, incomplete V2 side-experiment score records, and incomplete optical provenance. The separate V5 India-masked model does not isolate the effect of boundary correction alone.
+
+\section{Conclusion}
+The historical Forward Stack result is reproducible from saved test predictions, but its AUC is conditional on a control sample that includes many cells outside mainland India. The corrected ablation reference, raw/calibrated score distinction, 2,000-replicate interval, calibration-bin counts, and Kukrail error rates make the reported experiment clearer. The optical work remains supplementary exploratory screening until matched-season source images, masks, and the exact screening boundary can be recovered.
+
+\appendices
+\section{Independent Reproduction Checklist}
+Archive raw FIRMS inputs with hashes and acquisition coverage; release the versioned India polygon and water mask; publish daily eligible cell pools and the fixed-seed sampled row IDs; export train, validation, calibration, and test row IDs; save model and calibration objects plus thresholds for each fit; export row-level raw and calibrated scores for all side experiments; and retain scene lists, QA masks, annual May--August composites, grid polygons, and candidate-patch masks for Stage 2. Rerun all metrics and regenerate the PDF from this LaTeX source after those records are complete.
+
+\input{references_v2_rebuilt.tex}
+\end{document}
+

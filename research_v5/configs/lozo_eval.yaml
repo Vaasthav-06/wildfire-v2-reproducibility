@@ -1,0 +1,117 @@
+# Research V5 — Future Leave-One-Zone-Out (LOZO) Evaluation Protocol Configuration
+# CRITICAL: Config-only artifact for future multi-run generalization studies.
+# NOT executed under the single-training V5 budget.
+
+version: "5.0"
+status: "CONFIG_ONLY_NOT_EXECUTED"
+NOT_EXECUTED_IN_SINGLE_TRAINING_BUDGET: true
+
+scientific_note: >
+  Evaluating a single nationwide V5 model across ecological zones measures regional
+  stratified performance, NOT Leave-One-Zone-Out (LOZO) spatial generalization.
+  True LOZO requires training K=6 separate models while holding out each target zone
+  plus its 0.5-degree spatial buffer, which violates the single-training budget and
+  is deferred to post-V5 multi-run experiments.
+
+domain_boundary:
+  cell_zone_map_path: "data/v5/cell_zone_map_v5.parquet"
+  india_geojson_path: "WILDFIRE_WEB/data/india.geojson"
+  boundary_tolerance_deg: 0.25
+  require_non_water: true
+  total_eligible_cells: 4694
+  fallback_zone_name: "Other_Mainland_India"
+
+spatial_cv_protocol:
+  spatial_buffer_deg: 0.5
+  matched_max_train_rows_per_fold: 500000
+  random_seed: 42
+  # Fix v2 leakage: never merge cal or test into LOZO training; fit only on train,
+  # monitor early stopping on val, calibrate on cal, and score on held-out zone test.
+  train_split:
+    start: "2018-02-01"
+    end: "2022-12-31"
+  val_split:
+    start: "2023-01-01"
+    end: "2023-09-30"
+  cal_split:
+    start: "2023-10-01"
+    end: "2023-12-31"
+  test_split:
+    start: "2024-01-01"
+    end: "2025-12-31"
+  note_on_v2_leakage_fix: >
+    scripts/train_and_eval_v2.py previously pooled Train+Val+Cal (pre_test <= 2023-12-31)
+    for LOZO training. Future V5 LOZO folds must train strictly on `train` (2018-2022)
+    outside the target zone + 0.5 deg buffer, and select thresholds on calibrated `val`
+    probabilities outside the target zone.
+
+disjoint_overlap_resolution_rules:
+  - "Clip all 6 bounding boxes strictly to the 4,694 mainland-India non-water WeatherGrid cells."
+  - "Priority 1: North_East_Moist overrides Indo_Gangetic_Plains on shared lon=89.0E boundary."
+  - "Priority 2: Rajasthan_Arid overrides Indo_Gangetic_Plains and Central_Dry_Deciduous."
+  - "Priority 3: Western_Himalaya vs Indo_Gangetic_Plains (28-32N, 75-82E) splits by elevation_m >= 500.0 m (Western_Himalaya) vs < 500.0 m (Indo_Gangetic_Plains)."
+  - "Priority 4: Indo_Gangetic_Plains overrides Central_Dry_Deciduous on shared lat=26.0N boundary."
+  - "Priority 5: Peninsular_Coast_Ghats precedes Central_Dry_Deciduous."
+  - "Fallback: Remaining 922 mainland-India non-water cells are assigned Other_Mainland_India (included in training folds when outside the held-out zone + 0.5 deg buffer)."
+
+zones:
+  North_East_Moist:
+    lat_min: 22.0
+    lat_max: 28.0
+    lon_min: 89.0
+    lon_max: 97.0
+    utm_epsg: 32646
+    clipped_cells: 424
+    v2_lozo_roc_auc: 0.5333
+  Rajasthan_Arid:
+    lat_min: 24.0
+    lat_max: 30.0
+    lon_min: 69.0
+    lon_max: 75.0
+    utm_epsg: 32643
+    clipped_cells: 438
+    v2_lozo_roc_auc: 0.7216
+  Western_Himalaya:
+    lat_min: 28.0
+    lat_max: 33.5
+    lon_min: 75.0
+    lon_max: 82.0
+    utm_epsg: 32644
+    clipped_cells: 242
+    elevation_cutoff_m_in_igp_overlap: 500.0
+    v2_lozo_roc_auc: 0.8551
+  Peninsular_Coast_Ghats:
+    lat_min: 8.0
+    lat_max: 16.0
+    lon_min: 74.0
+    lon_max: 80.5
+    utm_epsg: 32643
+    clipped_cells: 555
+    v2_lozo_roc_auc: 0.7846
+  Indo_Gangetic_Plains:
+    lat_min: 26.0
+    lat_max: 32.0
+    lon_min: 73.0
+    lon_max: 89.0
+    utm_epsg: 32644
+    clipped_cells: 655
+    v2_lozo_roc_auc: 0.7967
+  Central_Dry_Deciduous:
+    lat_min: 18.0
+    lat_max: 26.0
+    lon_min: 74.0
+    lon_max: 86.0
+    utm_epsg: 32644
+    clipped_cells: 1458
+    v2_lozo_roc_auc: 0.6235
+
+threshold_and_diagnostic_policy:
+  region_specific_models_permitted: false
+  threshold_selection_split: "val"
+  threshold_selection_score_scale: "calibrated_via_cal_winner"
+  global_operating_thresholds:
+    - "thr_balanced (max F1 on calibrated val probabilities)"
+    - "thr_high_prec (min precision >= 0.85 on calibrated val probabilities)"
+  regional_diagnostic_reporting:
+    - "Report per-zone ROC-AUC, PR-AUC (AP), Brier, Precision, Recall, F1, FPR, and confusion matrix (TP/FP/FN/TN) at the frozen global calibrated val thresholds."
+    - "Optionally compute validation-only per-zone FPR diagnostics on `val` (2023-01-01..2023-09-30) to flag high-FPR regions without tuning on `test` or deploying per-zone models."

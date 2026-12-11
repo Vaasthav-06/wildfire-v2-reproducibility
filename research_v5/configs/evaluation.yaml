@@ -1,0 +1,105 @@
+version: "5.0"
+status: "FROZEN_PRE_TRAINING"
+frozen_outputs_dir: "research_v5/results"
+
+splits:
+  train:
+    start: "2018-02-01"
+    end: "2022-12-31"
+    role: "model_fit"
+  val:
+    start: "2023-01-01"
+    end: "2023-09-30"
+    role: "early_stopping_and_calibrated_threshold_selection"
+  cal:
+    start: "2023-10-01"
+    end: "2023-12-31"
+    role: "post_hoc_calibrator_fit_and_selection"
+  test:
+    start: "2024-01-01"
+    end: "2025-12-31"
+    role: "untouched_final_eval"
+
+calibration:
+  fit_split: "cal"
+  methods_candidate_on_cal: ["isotonic", "platt"]
+  selection_metric_on_cal: "brier"
+  selection_tiebreaker_on_cal: "ece_uniform10"
+  ece_bins: 10
+  ece_strategy: "uniform"
+  ece_strategies: ["uniform10", "quantile10"]
+
+threshold_selection:
+  split: "val"
+  score_scale: "calibrated_via_cal_winner"
+  min_precision: 0.85
+  objectives:
+    thr_balanced: "f1_max"
+    thr_high_prec: "min_precision_0.85"
+
+bootstrap:
+  block_unit: "year_month_x_zone"
+  iterations: 500
+  confidence_level: 0.95
+  seed: 42
+
+metrics:
+  - "roc_auc"
+  - "pr_auc_ap"
+  - "brier"
+  - "ece_uniform10"
+  - "accuracy"
+  - "precision"
+  - "recall"
+  - "f1"
+  - "fpr"
+
+breakdowns:
+  - "overall"
+  - "regional"
+  - "monthly"
+  - "seasonal"
+  - "balanced_vs_background"
+
+seasons:
+  Winter_DJF: [12, 1, 2]
+  Pre_Monsoon_MAM: [3, 4, 5]
+  Monsoon_JJAS: [6, 7, 8, 9]
+  Post_Monsoon_ON: [10, 11]
+
+regimes:
+  balanced_1to1:
+    path: "data/v5/sample_weights_v5.parquet"
+    filter_dataset_regime: "balanced_1to1"
+    split: "test"
+    weight_col: "w_sampling"
+    description: "Clean India-masked 1:1 date-matched benchmark (2024-2025)"
+  prevalence_background:
+    path: "data/v5/background_eval_v5.parquet"
+    filter_dataset_regime: "prevalence_background"
+    split: "test"
+    weight_col: "w_eval"
+    description: "Representative prevalence-aware 2024-2025 background evaluation (500 controls/day weighted by w_eval)"
+
+comparable_v2_cohort:
+  enabled: true
+  read_only: true
+  model_path: "models/v2/production_model.pkl"
+  dataset_v2_path: "data/v2/dataset_v2.parquet"
+  dataset_v5_clean_path: "data/v5/dataset_v5_clean.parquet"
+  feature_contract: "NO_LANDCOVER_9_FEATURE_COLS"
+  feature_module: "src/features/shared_features.py"
+  dataset_version: "v5_clean"
+  comparison_cohort: "v5_clean_1to1_comparable"
+  note: >
+    Read-only scoring protocol for frozen v2 production_model.pkl (ForwardStack on
+    NO_LANDCOVER_9_FEATURE_COLS) evaluated on the mainland-India non-water
+    v5_clean_1to1_comparable test cohort (joined by cell_id, acq_date) for an
+    apples-to-apples historical comparison against V5. Never modifies v2 assets.
+
+shap:
+  enabled: true
+  method: "TreeExplainer"
+  background_rows: 1000
+  eval_rows: 5000
+  seed: 42

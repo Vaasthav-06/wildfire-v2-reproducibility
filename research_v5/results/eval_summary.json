@@ -1,0 +1,22 @@
+{
+  "status": "EVALUATION_COMPLETE",
+  "model_path": "research_v5\\artifacts\\v5_model.pkl",
+  "model_name": "xgboost_gpu_hist",
+  "feature_count": 36,
+  "winner_calibrator": "isotonic",
+  "cal_comparison": {
+    "isotonic": {
+      "brier": 0.10246361091143594,
+      "ece_uniform10": 7.110912572614425e-17,
+      "ece_quantile10": 7.494734805978891e-20
+    },
+    "platt": {
+      "brier": 0.10288367607497763,
+      "ece_uniform10": 0.005773915616254009,
+      "ece_quantile10": 0.0073229378330855
+    }
+  },
+  "thr_balanced": 0.40022989100040834,
+  "thr_high_prec": 0.5058960611157837,
+  "outputs_dir": "research_v5\\results"
+}

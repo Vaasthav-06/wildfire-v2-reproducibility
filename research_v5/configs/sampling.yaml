@@ -1,0 +1,73 @@
+version: "5.0"
+strategy: "dcns_stratified_ecological_1to3"
+description: >
+  Ecologically stratified Date-Conditional Negative Sampling (DCNS) at target 1:3 ratio
+  over the verified 4,694-cell mainland-India non-water WeatherGrid domain (0.25-deg
+  boundary tolerance + lc_water == 0 + finite SRTM + finite M-1/M-2 EVI). Excludes ALL
+  raw SNPP FIRMS detections (including low-confidence and < 1 MW) plus a 3x3 spatial
+  buffer (exclusion_cells=1) on the same acq_date. Preserves clean India-masked 1:1
+  balanced benchmarks (val, cal, test) and generates a representative prevalence-aware
+  2024-2025 background evaluation dataset.
+
+seed: 42
+exclusion_cells: 1
+temporal_buffer_days: 0
+final_ratio: "1:3"
+final_target_neg_per_pos: 3
+candidate_ratios_analyzed: [1, 2, 3, 5, 10]
+
+sampling_mode: "stratified_ecological"
+ecological_strata:
+  forest_tree: [10]
+  cropland: [40]
+  grass_shrub: [20, 30]
+  sparse_other: [50, 60, 70, 90, 95, 100]
+target_strata_shares:
+  forest_tree: 0.32
+  cropland: 0.46
+  grass_shrub: 0.16
+  sparse_other: 0.06
+
+weighting_mode: "within_day_stratum_and_shortfall_debiasing"
+w_sampling_formula: >
+  Positives: w_sampling = 1.0.
+  Controls on date d, stratum s:
+  w_sampling(d, s) = ((N_{d,s} / N_d_sampled_strata) / (n_{d,s} / n_d)) * ((K * n_pos_d) / n_d),
+  guaranteeing sum(w_sampling on day d controls) == K * n_pos_d and unbiased within-day
+  land-cover proportions while remaining strictly bounded (no monsoon 1/p_inc blowup).
+class_weight_policy: "unity_1.0_preserve_1to3_sampled_prior_for_ranking_and_cal_correction"
+preserve_balanced_benchmark: true
+
+paths:
+  dataset_v2_preserved: "data/v2/dataset_v2.parquet"
+  dataset_v5_clean: "data/v5/dataset_v5_clean.parquet"
+  sampling_v5_train: "data/v5/sampling_v5_train.parquet"
+  background_eval_v5: "data/v5/background_eval_v5.parquet"
+  sample_weights_v5: "data/v5/sample_weights_v5.parquet"
+  dcns_ratio_distributions: "data/v5/dcns_ratio_distributions.json"
+
+evaluation_regimes:
+  train_fit:
+    path: "data/v5/sampling_v5_train.parquet"
+    split: "train"
+    weight_col: "w_sampling"
+  balanced_1to1_val:
+    path: "data/v5/sample_weights_v5.parquet"
+    filter_dataset_regime: "balanced_1to1"
+    filter_split: "val"
+    weight_col: "w_sampling"
+  balanced_1to1_cal:
+    path: "data/v5/sample_weights_v5.parquet"
+    filter_dataset_regime: "balanced_1to1"
+    filter_split: "cal"
+    weight_col: "w_sampling"
+  balanced_1to1_test_comparable:
+    path: "data/v5/sample_weights_v5.parquet"
+    filter_dataset_regime: "balanced_1to1"
+    filter_split: "test"
+    weight_col: "w_sampling"
+  prevalence_background_test:
+    path: "data/v5/background_eval_v5.parquet"
+    split: "test"
+    controls_per_calendar_day: 500
+    weight_col: "w_eval"

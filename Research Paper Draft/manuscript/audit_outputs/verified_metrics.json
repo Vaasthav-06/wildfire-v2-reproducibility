@@ -1,0 +1,34 @@
+{
+  "dataset": {
+    "rows": 1870690,
+    "positive": 935345,
+    "negative": 935345,
+    "unique_dates": 2852,
+    "missing_calendar_dates": 39
+  },
+  "test": {
+    "rows": 510308,
+    "positive": 255154,
+    "negative": 255154,
+    "auc_raw": 0.9133127743571892,
+    "auc_calibrated": 0.9132367242730247,
+    "ap_calibrated": 0.8919954701409141,
+    "threshold": 0.44186,
+    "tn": 191209,
+    "fp": 63945,
+    "fn": 20995,
+    "tp": 234159,
+    "precision": 0.7854943241284921,
+    "recall": 0.9177163595318906,
+    "fpr": 0.25061335507183896,
+    "monthly_block_bootstrap_auc_2000": {
+      "seed": 42,
+      "replicates": 2000,
+      "ci_95": [
+        0.9022414426619701,
+        0.9220170587847019
+      ]
+    }
+  },
+  "ablation_reference_auc": 0.9110700244573996
+}
