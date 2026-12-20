@@ -11,13 +11,13 @@ The current paper and all current results come from the **corrected India-masked
 | Features | 9: month_sin, month_cos, temp, humidity, wind, vpd, vpd_wind, evi, elevation_m |
 | Test period | 2024-01-01 to 2025-12-31, 501,062 rows. Not used for fitting, calibration or thresholds, but already scored in an earlier box-domain version |
 | Headline | Forward Stack test ROC-AUC 0.8403 [0.8206, 0.8570] |
-| Current paper | `v2c52_Research_paper_v2_revised.pdf` in release **v2.5.2** |
+| Current paper | `v2c53_Research_paper_v2_revised.pdf` in release **v2.5.3** (20 December 2026) |
 
-No model has been retrained since v2.0.0. Releases v2.1.0 to v2.5.2 add checks, corrected text and Kukrail screening outputs only.
+No model has been retrained since v2.0.0. Releases v2.1.0 to v2.5.3 add checks, corrected text and Kukrail screening outputs only.
 
 ## Which release holds what
 
-Releases v2.0.0 to v2.5.2 belong to the current experiment. Each release has a `RELEASE_ASSETS_*.json` file with SHA-256 hashes.
+Releases v2.0.0 to v2.5.3 belong to the current experiment. Each release has a `RELEASE_ASSETS_*.json` file with SHA-256 hashes.
 
 | Release asset | Put it here (repository root = `.`) |
 |---|---|
@@ -25,8 +25,8 @@ Releases v2.0.0 to v2.5.2 belong to the current experiment. Each release has a `
 | v2.5.0 `v2c5_reporting_checks.zip` | extract at `.` (adds `experiments/v2_india_corrected/artifacts/dec14_checks/` and `dec16_checks/`) |
 | v2.5.0 `v2c5_kukrail_mayjun_data.zip` | extract at `.` (adds `Kukrail_Case_Study/matched_MayJun_2021_2026/`: May-June composites, screening layer, scene list) |
 | v2.0.0 `v2c_stage2_composites.tif`, `v2c_stage2_screening.tif`, `v2c_stage2_scene_list.csv`, `v2c_stage2_candidate_patches.geojson` | `Kukrail_Case_Study/matched_MayAug_2021_2026/kukrail_matched_<composites.tif, screening.tif, scene_list.csv, candidate_patches.geojson>` (the May-August export) |
-| v2.5.2 `v2c52_manuscript_sources.zip` | extract into `Research Paper Draft/manuscript/revised/` |
-| v2.5.2 `v2c52_source_code_update.zip` | extract at `.` after the v2.5.0 source zip (updates `p5_report_assets.py`) |
+| v2.5.3 `v2c53_manuscript_sources.zip` | extract into `Research Paper Draft/manuscript/revised/` |
+| v2.5.3 `v2c53_source_code_update.zip` | extract at `.` after the v2.5.0 source zip (updates `p5_report_assets.py`) |
 | v2.0.0 `v2c_results_tables_stats_figures_logs.zip` | extract into `experiments/v2_india_corrected/artifacts/` (gives `results/`, `manifests/`, `logs/`, `forks/`) |
 | v2.0.0 `v2c_test_predictions_all_models.parquet` | `experiments/v2_india_corrected/artifacts/results/test_predictions_all_models.parquet` |
 | v2.0.0 `v2c_dataset_v2.parquet` | `experiments/v2_india_corrected/artifacts/data/dataset_v2.parquet` |
@@ -34,7 +34,7 @@ Releases v2.0.0 to v2.5.2 belong to the current experiment. Each release has a `
 | v2.0.0 other `v2c_*.parquet` | `experiments/v2_india_corrected/artifacts/results/` or `.../data/` (same name without the `v2c_` prefix) |
 | v2.1.0 `v2c1_supplementary_checks.zip` | extract into `experiments/v2_india_corrected/artifacts/results/` (gives `supplementary_checks/`) |
 
-Older PDFs and source zips in v2.0.0 to v2.4.0 are superseded by v2.5.0 (the v2.4.0 Kukrail results zip is included in the v2.5.0 source zip). v2.5.1 and v2.5.2 replace only the paper PDF, its LaTeX sources and (v2.5.2) `p5_report_assets.py`: Appendix A wording only; all other v2.5.0 assets are current.
+Older PDFs and source zips in v2.0.0 to v2.4.0 are superseded by v2.5.0 (the v2.4.0 Kukrail results zip is included in the v2.5.0 source zip). v2.5.1 to v2.5.3 replace only the paper PDF, its LaTeX sources and (v2.5.2, v2.5.3) `p5_report_assets.py`: wording and one figure layout only; all other v2.5.0 assets are current.
 
 ## Set up and check the results (exact commands)
 
